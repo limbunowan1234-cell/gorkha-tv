@@ -69,7 +69,34 @@
     .chart-row-title { font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 14px; font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .chart-row-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .chart-row-artist { color: #E0708F; }
+    /* TOP 20 ARTISTS (moved here from the SWARA page) — a compact rank list (round avatar, not a 16:9 thumb —
+       this ranks people/channels, not individual videos), 2 columns on
+       desktop so 20 entries don't turn into one very long scroll. */
+    .artist-list {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 24px;
+      padding: 0;
+    }
+    .artist-row {
+      display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .artist-row:hover { background: var(--surface2); }
+    .artist-rank {
+      font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 22px; font-weight: 600; color: #E0708F;
+      width: 30px; text-align: center; flex-shrink: 0;
+    }
+    .artist-avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--surface2);
+    }
+    .artist-info { min-width: 0; }
+    .artist-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .artist-stats { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .chart-artists { margin-top: 56px; scroll-margin-top: 88px; } /* clears the sticky 68px header */
+    .chart-artists-title { font-size: 28px; font-weight: 600; margin-bottom: 4px; }
     @media (max-width: 700px) {
+      .artist-list { grid-template-columns: 1fr; }
+      .chart-artists { scroll-margin-top: 16px; } /* header isn't sticky on phones */
       .chart-wrap { padding: 20px 16px 40px; }
       .chart-title { font-size: 28px; }
       .chart-thumb { width: 90px; }
@@ -105,6 +132,15 @@
   <h1 class="chart-title">Top 100 Hills Hits</h1>
   <p class="chart-sub">The Darjeeling hills and Sikkim's music, ranked by real engagement — updated as GorkhaTV syncs.</p>
   <div class="chart-list" id="chart-list"><div class="loading"><div class="gtv-loader loader" data-brand="gorkhatv"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(-0.00 0.00)"><path class="s ring" pathLength="1" d="M86.0 50.0 A36 36 0 1 1 70.6 20.5"/><path class="s" pathLength="1" d="M86 52 L70 52 L61 39 L52 52"/></g></svg></div></div></div>
+
+  <!-- TOP 20 ARTISTS — moved here from the SWARA page (/genre/music), whose
+       "Top Artists" jump link now points to /pages/chart.html?view=artists.
+       Hidden until js/chart.js has data. -->
+  <section class="chart-artists" id="top-artists" style="display:none;">
+    <h2 class="chart-artists-title">🏆 Top 20 Artists</h2>
+    <p class="chart-sub">Ranked by total engagement across each artist's songs, not just their biggest hit.</p>
+    <div class="artist-list" id="chart-artists-list"></div>
+  </section>
 </div>
 
 <footer class="site-footer">
