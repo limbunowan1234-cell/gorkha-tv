@@ -255,12 +255,6 @@ nav.breadcrumb {
 .creator-banner-title { font-size: 26px; font-weight: 600; }
 
 /* ── GENRE (DIVISION) PAGES ────────────────────────────────────────────── */
-.genre-hero {
-  padding: 56px 24px 32px; border-bottom: 1px solid var(--hairline);
-  background-color: var(--charcoal);
-}
-.genre-hero-label { font-size: clamp(40px, 6vw, 64px); font-weight: 600; letter-spacing: 0.02em; }
-.genre-hero-sub { font-size: 16px; color: var(--ivory-2); max-width: 600px; }
 .genre-subnav { background: rgba(18, 20, 18, 0.96); border-bottom-color: var(--hairline); top: 68px; padding: 0 40px; }
 .genre-subnav a { font-size: 14px; }
 .genre-feature { padding: 24px 40px 8px; }
@@ -269,26 +263,41 @@ nav.breadcrumb {
 
 /* CHIMAL — cinematic: near-black, letterboxed feature, gold wide-tracked caps */
 html[data-brand="chimal"] body { background: #0D0E0D; }
-html[data-brand="chimal"] .genre-hero-label { letter-spacing: 0.22em; font-size: clamp(36px, 5vw, 56px); }
-html[data-brand="chimal"] .feature-hero { box-shadow: inset 0 22px 0 #000, inset 0 -22px 0 #000; }
+html[data-brand="chimal"] .feature-hero { box-shadow: inset 0 12px 0 #000, inset 0 -12px 0 #000; }
 html[data-brand="chimal"] .row-title { letter-spacing: 0.01em; }
 
 /* KHABAR — editorial: hairline rules, serif headlines, calm */
 html[data-brand="khabar"] body { background: #141819; }
-html[data-brand="khabar"] .genre-hero { text-align: left; padding-left: 40px; padding-right: 40px; max-width: 1400px; margin: 0 auto; border-bottom: 2px solid var(--ivory); }
-html[data-brand="khabar"] .genre-hero-sub { margin-left: 0; }
 html[data-brand="khabar"] .row { border-top: 1px solid var(--hairline); }
 html[data-brand="khabar"] .card-title { font-family: var(--font-display); font-weight: 600; }
 html[data-brand="khabar"] .card-thumb { border-radius: 6px; }
 
 /* SWARA — expressive: rhododendron glow, italic numerals */
 html[data-brand="swara"] body { background: radial-gradient(1200px 520px at 50% -120px, rgba(224, 112, 143, 0.22), transparent 70%), var(--charcoal); background-repeat: no-repeat; }
-html[data-brand="swara"] .genre-hero-label { font-style: italic; }
 html[data-brand="swara"] .row-title { font-style: italic; }
 
 /* UKAALI — energetic, mobile-first (feed + shorts pages set data-brand) */
 html[data-brand="ukaali"] body { background: #0F1712; }
 html[data-brand="ukaali"] .site-nav { background: rgba(15, 23, 18, 0.94); }
+
+/* Division pages: no big title band. The highlighted division tab in the
+   header and the breadcrumb already say where you are, so the band is kept
+   only for screen readers and search engines (it holds the page's <h1>,
+   which js/genre.js fills in). The feature hero is kept compact so the
+   first row of videos shows without scrolling. */
+.genre-hero {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.genre-subnav { margin-top: 8px; }
+.feature-hero { min-height: 230px; }
+.feature-body { padding: 22px 26px; }
+.feature-title {
+  font-size: clamp(22px, 2.3vw, 30px);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.feature-actions { margin-top: 12px; }
+.feature-wave { height: 40px; top: 18px; }
 
 /* ── WATCH PAGE ────────────────────────────────────────────────────────── */
 .watch-title { font-weight: 600; }
@@ -391,7 +400,9 @@ html[data-brand="ukaali"] { --brand-accent: var(--ukaali-accent); }
   .cards-scroll { gap: 12px; }
   .cards-scroll .card { width: 220px; }
   .genre-feature { padding: 16px 16px 4px; }
-  html[data-brand="khabar"] .genre-hero { padding-left: 16px; padding-right: 16px; }
+  .feature-hero { min-height: 200px; }
+  .feature-body { padding: 18px; }
+  .feature-title { font-size: 21px; }
 
   footer.site-footer { padding: 48px 20px 32px; }
 }
