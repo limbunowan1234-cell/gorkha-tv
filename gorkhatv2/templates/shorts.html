@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-brand="ukaali">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="/logo-circle.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600;700;800&family=Anek+Devanagari:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Mukta:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css?v=mve5tmx4">
   <link rel="stylesheet" href="/css/style.css?v=mve5tmx4">
 
@@ -142,10 +142,10 @@
     .shorts-chips::-webkit-scrollbar { display: none; }
     .shorts-chip {
       pointer-events: auto; flex-shrink: 0; height: 32px; padding: 0 14px; border-radius: 16px;
-      border: 1.5px solid rgba(43,209,155,0.45); background: rgba(16,18,22,0.65); color: #2BD19B;
+      border: 1.5px solid rgba(95,199,155,0.45); background: rgba(16,18,22,0.65); color: #5FC79B;
       font: 800 12px/1 'Anek Latin', 'Anek Devanagari', sans-serif; letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
     }
-    .shorts-chip.on { background: #2BD19B; border-color: #2BD19B; color: #101216; }
+    .shorts-chip.on { background: #5FC79B; border-color: #5FC79B; color: #101216; }
     .shorts-info-card {
       display: inline-block; max-width: 100%;
       background: rgba(16,18,22,0.72); border-radius: 18px; padding: 10px 16px 12px;
@@ -168,7 +168,7 @@
       font-size: 20px; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.15s, transform 0.15s;
     }
     .shorts-action-btn:active { transform: scale(0.9); }
-    .shorts-action-btn.liked { background: #2BD19B; }
+    .shorts-action-btn.liked { background: #5FC79B; }
     .shorts-action-label { font-size: 10px; color: #fff; margin-top: 3px; text-align: center; }
 
     .shorts-loading, .shorts-empty {
@@ -250,16 +250,25 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body class="mobile-nav-overlay">
 
-<nav>
-  <a href="/" class="logo-svg"><img src="/logo-horizantal.png" alt="GorkhaTV" class="nav-logo-img"></a>
+<nav class="site-nav" aria-label="Main">
+  <a href="/" class="logo-svg site-logo" aria-label="Gorkha TV home"><img src="/logo-circle.png" alt="" class="site-logo-mark" width="34" height="34"><span class="site-logo-word">Gorkha TV</span></a>
   <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="/pages/browse">Browse</a></li>
-    <li><a href="/pages/feed" class="active">Shorts</a></li>
+    <li><a href="/genre/chimal" class="nav-div" data-div="chimal">CHIMAL</a></li>
+    <li><a href="/genre/news" class="nav-div" data-div="khabar">KHABAR</a></li>
+    <li><a href="/genre/music" class="nav-div" data-div="swara">SWARA</a></li>
+    <li><a href="/pages/feed" class="nav-div" data-div="ukaali">UKAALI</a></li>
+    <li><a href="/pages/browse" class="nav-plain">Browse</a></li>
   </ul>
+  <form class="site-search" action="/pages/search" method="get" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" placeholder="Search videos, creators…" aria-label="Search videos and creators" autocomplete="off">
+  </form>
+  <a href="/pages/search" class="site-search-icon" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a href="/pages/submit-channel" class="nav-creator-link">Submit channel</a>
   <div class="nav-right" id="nav-right"></div>
 </nav>
 
