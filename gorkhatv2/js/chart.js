@@ -8,7 +8,7 @@ let chartItems = [];
 // js/router.js) may have left --red overridden on <html>, which the
 // #page-content swap never resets by itself. Duplicated per-file constant,
 // same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#E63946';
+const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/theme.css)
 
 async function init() {
   document.documentElement.style.setProperty('--red', DEFAULT_RED);

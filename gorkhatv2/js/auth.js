@@ -51,6 +51,9 @@ async function renderSignInButton() {
       theme: 'filled_black',
       size: 'medium',
       shape: 'pill',
+      // The full "Sign in with Google" pill is wider than a phone header
+      // has room for; Google's own icon-only button is the same sign-in.
+      ...(window.matchMedia('(max-width: 600px)').matches ? { type: 'icon', shape: 'circle' } : {}),
     });
   } catch (err) {
     console.warn('Google sign-in unavailable:', err);

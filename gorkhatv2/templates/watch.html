@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/logo-circle.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600;700;800&family=Anek+Devanagari:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Mukta:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css?v=mve5tmx4">
   <link rel="stylesheet" href="/css/style.css?v=mve5tmx4">
 
@@ -127,22 +127,25 @@
       .watch-title { font-size: 24px; }
     }
   </style>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo-svg"><img src="/logo-horizantal.png" alt="GorkhaTV" class="nav-logo-img"></a>
+<nav class="site-nav" aria-label="Main">
+  <a href="/" class="logo-svg site-logo" aria-label="Gorkha TV home"><img src="/logo-circle.png" alt="" class="site-logo-mark" width="34" height="34"><span class="site-logo-word">Gorkha TV</span></a>
   <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="/pages/browse">Browse</a></li>
-    <li><a href="/pages/feed">Shorts</a></li>
+    <li><a href="/genre/chimal" class="nav-div" data-div="chimal">CHIMAL</a></li>
+    <li><a href="/genre/news" class="nav-div" data-div="khabar">KHABAR</a></li>
+    <li><a href="/genre/music" class="nav-div" data-div="swara">SWARA</a></li>
+    <li><a href="/pages/feed" class="nav-div" data-div="ukaali">UKAALI</a></li>
+    <li><a href="/pages/browse" class="nav-plain">Browse</a></li>
   </ul>
-  <div class="search-wrap" style="margin-left:auto;">
-    <div class="search-bar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="cursor:pointer;" onclick="const v=document.getElementById('search-input').value.trim(); window.location.href = v ? '/pages/search?q='+encodeURIComponent(v) : '/pages/search';"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="search-input" placeholder="Search videos, creators..." onkeydown="if(event.key==='Enter'){const v=this.value.trim();window.location.href=v?'/pages/search?q='+encodeURIComponent(v):'/pages/search';}">
-    </div>
-  </div>
+  <form class="site-search" action="/pages/search" method="get" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" placeholder="Search videos, creators…" aria-label="Search videos and creators" autocomplete="off">
+  </form>
+  <a href="/pages/search" class="site-search-icon" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a href="/pages/submit-channel" class="nav-creator-link">Submit channel</a>
   <div class="nav-right" id="nav-right"></div>
 </nav>
 
@@ -168,7 +171,7 @@
             <!-- SWARA's own Ridge Wave symbol mark, shown only in beats-mode
                  (see css/style.css) — real vector art from the Gorkha TV
                  Brand Pack (01-symbols/swara-symbol-color.svg), not redrawn. -->
-            <svg class="watch-swara-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12.0 52.0 L13.3 50.1 L14.5 48.3 L15.8 46.7 L17.1 45.5 L18.3 44.8 L19.6 44.5 L20.9 44.8 L22.1 45.5 L23.4 46.7 L24.7 48.2 L25.9 49.7 L27.2 52.0 L28.5 54.8 L29.7 58.0 L31.0 61.2 L32.3 64.2 L33.5 66.6 L34.8 68.2 L36.1 68.7 L37.3 67.8 L38.6 65.7 L39.9 62.2 L41.1 57.6 L42.4 52.0 L43.7 45.9 L44.9 39.7 L46.2 33.8 L47.5 28.8 L48.7 25.1 L50.0 23.1 L51.3 23.1 L52.5 25.1 L53.8 29.3 L55.1 35.4 L56.3 43.3 L57.6 52.0 L58.9 60.2 L60.1 67.3 L61.4 72.9 L62.7 76.7 L63.9 78.5 L65.2 78.4 L66.5 76.4 L67.7 73.0 L69.0 68.4 L70.3 63.1 L71.5 57.5 L72.8 52.0 L74.1 47.1 L75.3 43.1 L76.6 40.1 L77.9 38.4 L79.1 37.8 L80.4 38.4 L81.7 39.9 L82.9 42.0 L84.2 44.6 L85.5 47.3 L86.7 49.8 L88.0 52.0" fill="none" stroke="#E6479D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="watch-swara-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12.0 52.0 L13.3 50.1 L14.5 48.3 L15.8 46.7 L17.1 45.5 L18.3 44.8 L19.6 44.5 L20.9 44.8 L22.1 45.5 L23.4 46.7 L24.7 48.2 L25.9 49.7 L27.2 52.0 L28.5 54.8 L29.7 58.0 L31.0 61.2 L32.3 64.2 L33.5 66.6 L34.8 68.2 L36.1 68.7 L37.3 67.8 L38.6 65.7 L39.9 62.2 L41.1 57.6 L42.4 52.0 L43.7 45.9 L44.9 39.7 L46.2 33.8 L47.5 28.8 L48.7 25.1 L50.0 23.1 L51.3 23.1 L52.5 25.1 L53.8 29.3 L55.1 35.4 L56.3 43.3 L57.6 52.0 L58.9 60.2 L60.1 67.3 L61.4 72.9 L62.7 76.7 L63.9 78.5 L65.2 78.4 L66.5 76.4 L67.7 73.0 L69.0 68.4 L70.3 63.1 L71.5 57.5 L72.8 52.0 L74.1 47.1 L75.3 43.1 L76.6 40.1 L77.9 38.4 L79.1 37.8 L80.4 38.4 L81.7 39.9 L82.9 42.0 L84.2 44.6 L85.5 47.3 L86.7 49.8 L88.0 52.0" fill="none" stroke="#E0708F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="watch-channel-sub" id="watch-channel-sub"></div>
         </div>
@@ -199,21 +202,55 @@
   </div>
 </div>
 
-<footer>
-  <div class="footer-links">
-    <a href="/genre/chimal">CHIMAL</a>
-    <a href="/genre/news">KHABAR</a>
-    <a href="/genre/music">SWARA</a>
-    <a href="/pages/feed">UKAALI</a>
-    <a href="/best">Best of</a>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="/" class="footer-word">Gorkha TV</a>
+      <p>A discovery platform for YouTube content from the hills of Darjeeling, Kalimpong, Kurseong, Mirik and Siliguri — and Sikkim. We host no video — every play happens on YouTube.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <ul>
+        <li><a href="/genre/chimal">CHIMAL</a></li>
+        <li><a href="/genre/news">KHABAR</a></li>
+        <li><a href="/genre/music">SWARA</a></li>
+        <li><a href="/pages/feed">UKAALI</a></li>
+        <li><a href="/best">Best of</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Places</h4>
+      <ul>
+        <li><a href="/location/Darjeeling">Darjeeling</a></li>
+        <li><a href="/location/Kalimpong">Kalimpong</a></li>
+        <li><a href="/location/Kurseong">Kurseong</a></li>
+        <li><a href="/location/Mirik">Mirik</a></li>
+        <li><a href="/location/Siliguri">Siliguri</a></li>
+        <li><a href="/location/Sikkim">Sikkim</a></li>
+        <li><a href="/pages/browse">All videos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Creators &amp; contact</h4>
+      <ul>
+        <li><a href="/pages/submit-channel">Submit your channel</a></li>
+        <li><a href="mailto:support@gorkhatv.site">support@gorkhatv.site</a></li>
+        <li><a href="https://wa.me/917557051046" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/share/14ki7z9Yeqf/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/gorkhatv_site?igsh=MTg0MHJmb3U2MWppcQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Gorkha TV</h4>
+      <ul>
+        <li><a href="/pages/about">About us</a></li>
+        <li><a href="/pages/contact">Contact us</a></li>
+        <li><a href="/pages/terms">Terms of Service</a></li>
+        <li><a href="/pages/privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-links">
-    <a href="/pages/about">About Us</a>
-    <a href="/pages/terms">Terms of Service</a>
-    <a href="/pages/privacy">Privacy Policy</a>
-    <a href="/pages/contact">Contact Us</a>
-  </div>
-  <div class="footer-bottom" style="border-top:none;">
+  <div class="footer-bottom">
     <span>© 2026 GorkhaTV — Darjeeling in Every Frame</span>
     <span>Videos are hosted and played on YouTube. GorkhaTV indexes public metadata only.</span>
   </div>

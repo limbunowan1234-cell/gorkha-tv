@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="../logo-circle.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600;700;800&family=Anek+Devanagari:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Mukta:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../css/tokens.css?v=mve5tmx4">
   <link rel="stylesheet" href="../css/style.css?v=mve5tmx4">
 
@@ -32,34 +32,34 @@
     .chart-row:hover { background: var(--surface2); }
     .chart-rank { font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 26px; font-weight: 600; color: var(--muted); width: 44px; text-align: center; flex-shrink: 0; transition: font-size 0.15s; }
 
-    /* Tapering "premium" treatment — SWARA's Raga Pink (#E6479D), not the
+    /* Tapering "premium" treatment — SWARA's Raga Pink (#E0708F), not the
        sitewide red, since this is the "See All 100" destination linked from
        /genre/music. Strongest glow/gradient/border at #1-3, progressively
        lighter through #4-10 and #11-50, down to barely-there by #91-100 —
        ranks #51-90 stay the plain default row, no special treatment. */
     .chart-row:nth-child(n+1):nth-child(-n+3) {
-      background: linear-gradient(90deg, rgba(230,71,157,0.22) 0%, rgba(230,71,157,0.04) 100%);
-      border: 1px solid rgba(230,71,157,0.4);
-      box-shadow: 0 0 24px rgba(230,71,157,0.12);
+      background: linear-gradient(90deg, rgba(224,112,143,0.22) 0%, rgba(224,112,143,0.04) 100%);
+      border: 1px solid rgba(224,112,143,0.4);
+      box-shadow: 0 0 24px rgba(224,112,143,0.12);
     }
     .chart-row:nth-child(n+1):nth-child(-n+3) .chart-rank {
-      color: #E6479D; font-size: 32px; text-shadow: 0 0 14px rgba(230,71,157,0.65);
+      color: #E0708F; font-size: 32px; text-shadow: 0 0 14px rgba(224,112,143,0.65);
     }
     .chart-row:nth-child(n+4):nth-child(-n+10) {
-      background: linear-gradient(90deg, rgba(230,71,157,0.12) 0%, transparent 100%);
-      border: 1px solid rgba(230,71,157,0.18);
+      background: linear-gradient(90deg, rgba(224,112,143,0.12) 0%, transparent 100%);
+      border: 1px solid rgba(224,112,143,0.18);
     }
-    .chart-row:nth-child(n+4):nth-child(-n+10) .chart-rank { color: #E6479D; }
+    .chart-row:nth-child(n+4):nth-child(-n+10) .chart-rank { color: #E0708F; }
     .chart-row:nth-child(n+11):nth-child(-n+50) {
-      background: rgba(230,71,157,0.05);
+      background: rgba(224,112,143,0.05);
     }
-    .chart-row:nth-child(n+11):nth-child(-n+50) .chart-rank { color: rgba(230,71,157,0.75); }
+    .chart-row:nth-child(n+11):nth-child(-n+50) .chart-rank { color: rgba(224,112,143,0.75); }
     .chart-row:nth-child(n+91):nth-child(-n+100) {
-      background: rgba(230,71,157,0.02);
+      background: rgba(224,112,143,0.02);
     }
     .chart-beats-badge {
       display: inline-block; font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 13px; font-weight: 700;
-      color: #E6479D; border: 1.5px solid #E6479D; border-radius: 20px; padding: 3px 12px; margin-bottom: 10px;
+      color: #E0708F; border: 1.5px solid #E0708F; border-radius: 20px; padding: 3px 12px; margin-bottom: 10px;
     }
     .chart-thumb { width: 120px; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; flex-shrink: 0; background: var(--surface2); }
     .chart-thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -68,23 +68,32 @@
        chrome (matches brand-pack/10-social/swara-music-cover-3000). */
     .chart-row-title { font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 14px; font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .chart-row-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .chart-row-artist { color: #E6479D; }
+    .chart-row-artist { color: #E0708F; }
     @media (max-width: 700px) {
       .chart-wrap { padding: 20px 16px 40px; }
       .chart-title { font-size: 28px; }
       .chart-thumb { width: 90px; }
     }
   </style>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo-svg"><img src="../logo-horizantal.png" alt="GorkhaTV" class="nav-logo-img"></a>
+<nav class="site-nav" aria-label="Main">
+  <a href="/" class="logo-svg site-logo" aria-label="Gorkha TV home"><img src="/logo-circle.png" alt="" class="site-logo-mark" width="34" height="34"><span class="site-logo-word">Gorkha TV</span></a>
   <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="../pages/browse">Browse</a></li>
-    <li><a href="../pages/feed">Shorts</a></li>
+    <li><a href="/genre/chimal" class="nav-div" data-div="chimal">CHIMAL</a></li>
+    <li><a href="/genre/news" class="nav-div" data-div="khabar">KHABAR</a></li>
+    <li><a href="/genre/music" class="nav-div" data-div="swara">SWARA</a></li>
+    <li><a href="/pages/feed" class="nav-div" data-div="ukaali">UKAALI</a></li>
+    <li><a href="/pages/browse" class="nav-plain">Browse</a></li>
   </ul>
+  <form class="site-search" action="/pages/search" method="get" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" placeholder="Search videos, creators…" aria-label="Search videos and creators" autocomplete="off">
+  </form>
+  <a href="/pages/search" class="site-search-icon" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a href="/pages/submit-channel" class="nav-creator-link">Submit channel</a>
   <div class="nav-right" id="nav-right"></div>
 </nav>
 
@@ -98,21 +107,55 @@
   <div class="chart-list" id="chart-list"><div class="loading"><div class="gtv-loader loader" data-brand="gorkhatv"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(-0.00 0.00)"><path class="s ring" pathLength="1" d="M86.0 50.0 A36 36 0 1 1 70.6 20.5"/><path class="s" pathLength="1" d="M86 52 L70 52 L61 39 L52 52"/></g></svg></div></div></div>
 </div>
 
-<footer>
-  <div class="footer-links">
-    <a href="/genre/chimal">CHIMAL</a>
-    <a href="/genre/news">KHABAR</a>
-    <a href="/genre/music">SWARA</a>
-    <a href="/pages/feed">UKAALI</a>
-    <a href="/best">Best of</a>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="/" class="footer-word">Gorkha TV</a>
+      <p>A discovery platform for YouTube content from the hills of Darjeeling, Kalimpong, Kurseong, Mirik and Siliguri — and Sikkim. We host no video — every play happens on YouTube.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <ul>
+        <li><a href="/genre/chimal">CHIMAL</a></li>
+        <li><a href="/genre/news">KHABAR</a></li>
+        <li><a href="/genre/music">SWARA</a></li>
+        <li><a href="/pages/feed">UKAALI</a></li>
+        <li><a href="/best">Best of</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Places</h4>
+      <ul>
+        <li><a href="/location/Darjeeling">Darjeeling</a></li>
+        <li><a href="/location/Kalimpong">Kalimpong</a></li>
+        <li><a href="/location/Kurseong">Kurseong</a></li>
+        <li><a href="/location/Mirik">Mirik</a></li>
+        <li><a href="/location/Siliguri">Siliguri</a></li>
+        <li><a href="/location/Sikkim">Sikkim</a></li>
+        <li><a href="/pages/browse">All videos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Creators &amp; contact</h4>
+      <ul>
+        <li><a href="/pages/submit-channel">Submit your channel</a></li>
+        <li><a href="mailto:support@gorkhatv.site">support@gorkhatv.site</a></li>
+        <li><a href="https://wa.me/917557051046" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/share/14ki7z9Yeqf/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/gorkhatv_site?igsh=MTg0MHJmb3U2MWppcQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Gorkha TV</h4>
+      <ul>
+        <li><a href="/pages/about">About us</a></li>
+        <li><a href="/pages/contact">Contact us</a></li>
+        <li><a href="/pages/terms">Terms of Service</a></li>
+        <li><a href="/pages/privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-links">
-    <a href="../pages/about">About Us</a>
-    <a href="../pages/terms">Terms of Service</a>
-    <a href="../pages/privacy">Privacy Policy</a>
-    <a href="../pages/contact">Contact Us</a>
-  </div>
-  <div class="footer-bottom" style="border-top:none;">
+  <div class="footer-bottom">
     <span>© 2026 GorkhaTV — Darjeeling in Every Frame</span>
     <span>Videos are hosted and played on YouTube. GorkhaTV indexes public metadata only.</span>
   </div>

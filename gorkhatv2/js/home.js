@@ -23,7 +23,7 @@ const CATEGORY_LABEL_OVERRIDES = { webseries: 'Web Series', shortfilms: 'Short F
 // categoryUrl(slug) as normal.
 const CATEGORY_LINK_OVERRIDES = { music: '/pages/chart.html' };
 // Duplicated per-file constant, same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#E63946';
+const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/theme.css)
 
 let heroItems = [];
 let heroIndex = 0;
@@ -63,6 +63,14 @@ function initApp() {
 // product names 1:1 (news->khabar, music->swara, shorts->ukaali), hence
 // this small explicit map rather than deriving the filename from g.slug.
 const BANNER_IMAGE = { chimal: 'chimal', news: 'khabar', music: 'swara', shorts: 'ukaali' };
+// Caption under each banner (css/theme.css .genre-banner-caption) — the
+// division's name in its accent plus one line on what it holds.
+const BANNER_CAPTION = {
+  chimal: { color: 'var(--chimal-accent)', line: 'Films, comedy and everything to watch' },
+  news: { color: 'var(--khabar-accent)', line: 'News and reporting from the hills' },
+  music: { color: 'var(--swara-accent)', line: 'Songs and music videos' },
+  shorts: { color: 'var(--ukaali-accent)', line: 'Reels and shorts, swipe away' },
+};
 function renderGenrePills() {
   const bar = document.getElementById('genre-pills');
   if (!bar) return;
@@ -71,12 +79,13 @@ function renderGenrePills() {
       // Resized variants (640/1280 WebP + a 1280 JPEG fallback) — the
       // 1920px originals are 300-490 KB each and only stay for genre pages'
       // og:image. Banners show 2-up on desktop (~650px) and full-width on
-      // phones.
+      // phones. Shown 4-up on desktop, 2-up on tablets, 1-up on phones.
       const base = `/images/menu-banners/${BANNER_IMAGE[g.slug]}`;
-      return `<a class="genre-banner" href="${g.href}"><picture>
-        <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, (min-width: 1400px) 660px, 50vw">
-        <img src="${base}-1280.jpg" width="1280" height="720" alt="${escapeHtml(g.label)}" loading="lazy" decoding="async">
-      </picture></a>`;
+      const caption = BANNER_CAPTION[g.slug];
+      return `<a class="genre-banner" href="${g.href}" style="--div-color: ${caption.color}"><picture>
+        <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="(max-width: 560px) 100vw, (max-width: 1200px) 50vw, 340px">
+        <img src="${base}-1280.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      </picture><span class="genre-banner-caption"><span class="genre-banner-name">${escapeHtml(g.label)}</span><span class="genre-banner-tagline">${escapeHtml(caption.line)}</span></span></a>`;
     }
   ).join('');
 }
