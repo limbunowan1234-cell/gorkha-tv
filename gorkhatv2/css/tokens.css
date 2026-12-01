@@ -1,11 +1,7 @@
 /* ==========================================================================
    GORKHA TV BRAND TOKENS v1.0  -  one file for all five brands
    Usage: <html data-brand="chimal|khabar|swara|ukaali|gorkhatv"> and use var(--brand-*)
-   Vendored as-is from GorkhaTV-Brand-Pack-v1.zip — see Phase U's own plan
-   section for how this is wired into the site alongside the existing
-   style.css (which keeps its own --red-retargeting mechanism; this file's
-   [data-brand] tokens are additive, for future work and the pack's own
-   .pill/.badge/.card utility classes).
+   Shared black, slate, and Gorkha-red tokens used across the public site.
    ========================================================================== */
 
 /* @import below is redundant with the real <link> each page already loads
@@ -18,7 +14,7 @@
   /* master palette */
   --gtv-red: #E63946;  /* Gorkha Red */
   --gtv-red-rgb: 230 57 70;
-  --gtv-red-deep: #B81D2B;  /* Ember */
+  --gtv-red-deep: #C11F31;
   --gtv-red-deep-rgb: 184 29 43;
   --gtv-night: #101216;  /* Night */
   --gtv-night-rgb: 16 18 22;
@@ -35,19 +31,19 @@
   --gtv-ink: #15171C;  /* Ink */
   --gtv-ink-rgb: 21 23 28;
 
-  /* product accents: accent (on dark) / deep (text + icons on light) / tint (surfaces on dark) */
-  --chimal-accent: #E8A62A;  /* Cinema Amber */
-  --chimal-deep: #8F5E00;  /* Reel Brown */
-  --chimal-tint: #2A2114;  /* Amber Dusk */
-  --khabar-accent: #3183F2;  /* Signal Blue */
-  --khabar-deep: #1656B8;  /* Press Blue */
-  --khabar-tint: #0E1A2A;  /* Night Wire */
-  --swara-accent: #E6479D;  /* Raga Pink */
-  --swara-deep: #A81F6B;  /* Deep Raga */
-  --swara-tint: #24111E;  /* Velvet */
-  --ukaali-accent: #2BD19B;  /* Tea Mint */
-  --ukaali-deep: #0B7A57;  /* Tea Leaf */
-  --ukaali-tint: #10261F;  /* Hill Shade */
+  /* Product accents share Gorkha red; names and artwork distinguish divisions. */
+  --chimal-accent: #F04455;
+  --chimal-deep: #C11F31;
+  --chimal-tint: #2A1418;
+  --khabar-accent: #F04455;
+  --khabar-deep: #C11F31;
+  --khabar-tint: #2A1418;
+  --swara-accent: #F04455;
+  --swara-deep: #C11F31;
+  --swara-tint: #2A1418;
+  --ukaali-accent: #F04455;
+  --ukaali-deep: #C11F31;
+  --ukaali-tint: #2A1418;
 
   /* semantic defaults (dark-first) */
   --bg: var(--gtv-night);

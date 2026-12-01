@@ -172,8 +172,7 @@ nav {
 /* ── SWARA "NOW PLAYING" CHROME ── */
 /* Applied only to music watch pages — js/watch.js toggles .beats-mode on
    .watch-wrap when the loaded video's category is 'music', and retints
-   --red to SWARA's Raga Pink (#E6479D) the same way genre.js already does for
-   the genre pages, so this reads as the same brand everywhere. Lives here
+   --red to the shared Gorkha red used by the genre pages. Lives here
    (shared style.css), not watch.html's own inline <style>, because a
    future persistent mini-player bar (Phase B) reuses this same visual
    language across every page, not just /watch/:id. */
@@ -203,7 +202,7 @@ nav {
 }
 .watch-wrap.beats-mode .watch-channel img { display: none; }
 .watch-wrap.beats-mode .watch-channel-sub { display: none; }
-.watch-wrap.beats-mode .watch-channel-name { color: #E6479D; font-size: 15px; }
+.watch-wrap.beats-mode .watch-channel-name { color: var(--brand-accent); font-size: 15px; }
 .watch-channel-name-row { display: flex; align-items: center; gap: 6px; }
 .watch-swara-mark { display: none; width: 18px; height: 18px; flex-shrink: 0; }
 .watch-wrap.beats-mode .watch-swara-mark { display: inline-block; }
@@ -243,17 +242,17 @@ nav {
 .keyart-chimal-body { position: absolute; left: 24px; right: 24px; bottom: 20px; }
 .keyart-eyebrow {
   font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 12px; font-weight: 800;
-  letter-spacing: 1.5px; color: #E8A62A; margin-bottom: 6px;
+  letter-spacing: 1.5px; color: var(--brand-accent); margin-bottom: 6px;
 }
 .keyart-chimal-body .keyart-title { font-size: 22px; margin-bottom: 6px; }
 .keyart-byline { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: #A3AAB5; text-transform: uppercase; }
 
-/* KHABAR — bottom black bar with the template's own blue top rule + red
+/* KHABAR — bottom black bar with the template's own red top rule + red
    BREAKING pill, sized as a proportion of the 16:9 frame (the template's
    own bar is 250/1080 = ~23% of its height). */
 .keyart-khabar-bar {
   position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
-  background: rgba(16,18,22,0.94); border-top: 3px solid #3183F2;
+  background: rgba(16,18,22,0.94); border-top: 3px solid var(--brand-accent);
   display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 24px;
 }
 .keyart-khabar-tag {
@@ -263,13 +262,13 @@ nav {
 }
 .keyart-khabar-bar .keyart-title { font-size: 18px; }
 
-/* Persistent chrome (after the key art fades) — CHIMAL gets a cinematic
-   amber-glow frame, KHABAR a blue "broadcast" top rule, each with a small
+/* Persistent chrome (after the key art fades) — CHIMAL and KHABAR use the
+   shared red accent, each with a small
    eyebrow pill above the title (reusing tokens.css's own .pill, which
    already auto-colors from --brand-accent/--brand-tint once data-brand is
    set — see js/watch.js's applyProductChrome()). */
-.watch-wrap.chimal-mode .watch-player { box-shadow: 0 16px 56px rgba(232,166,42,0.22); }
-.watch-wrap.khabar-mode .watch-player-wrap { border-top: 3px solid #3183F2; border-radius: 8px; overflow: hidden; }
+.watch-wrap.chimal-mode .watch-player { box-shadow: 0 16px 56px rgba(240,68,85,0.22); }
+.watch-wrap.khabar-mode .watch-player-wrap { border-top: 3px solid var(--brand-accent); border-radius: 8px; overflow: hidden; }
 .watch-eyebrow-pill { display: none; margin-bottom: 10px; height: 28px; padding: 0 12px; font-size: 0.7rem; }
 .watch-wrap.chimal-mode .watch-eyebrow-pill,
 .watch-wrap.khabar-mode .watch-eyebrow-pill { display: inline-flex; }
@@ -323,7 +322,7 @@ nav {
   position: absolute; top: 0; left: 0; right: 0; height: 3px;
   background: rgba(255,255,255,0.08);
 }
-.player-bar-progress-fill { height: 100%; width: 0%; background: #E6479D; }
+.player-bar-progress-fill { height: 100%; width: 0%; background: var(--brand-accent); }
 .player-bar-thumb {
   width: 44px; height: 44px; border-radius: 4px; flex-shrink: 0;
   background-size: cover; background-position: center; background-color: var(--surface2);
@@ -331,12 +330,12 @@ nav {
 .player-bar-info { min-width: 0; flex: 1; }
 /* Song title / artist name — matches the Gorkha TV Brand Pack's SWARA
    music-cover template (brand-pack/10-social/swara-music-cover-3000):
-   bold Anek title, artist name in Raga Pink underneath. */
+   bold Anek title, artist name in Gorkha red underneath. */
 .player-bar-title { font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.player-bar-artist { font-size: 11px; color: #E6479D; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.player-bar-artist { font-size: 11px; color: var(--brand-accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
 .player-bar-playpause {
   flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: none;
-  background: #E6479D; color: #000; font-size: 13px; cursor: pointer;
+  background: var(--brand-deep); color: #FFFFFF; font-size: 13px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 /* The real YT.Player mount — kept off-screen-tiny (not display:none, which
