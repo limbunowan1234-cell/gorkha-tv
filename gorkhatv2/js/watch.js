@@ -10,12 +10,12 @@ import { playTrack, dockInto, undockToMini, setOnEndedHandler } from './playerBa
 // [slug].js's GENRE_CONFIG, duplicated here per this codebase's existing
 // convention of small constants living per-file rather than a shared
 // import for a handful of color values.
-const BEATS_COLOR = '#E0708F'; // SWARA (Raga Pink)
-const CHIMAL_COLOR = '#D9A84E'; // Cinema Amber
-const KHABAR_COLOR = '#7FB0D6'; // Signal Blue
+const BEATS_COLOR = '#F04455';
+const CHIMAL_COLOR = '#F04455';
+const KHABAR_COLOR = '#F04455';
 // Sitewide default --red (css/style.css's :root) — duplicated here per this
 // codebase's small-per-file-constant convention, same as the above.
-const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/theme.css)
+const DEFAULT_RED = '#F04455';
 
 // Every CHIMAL-absorbed category (see js/genres.js's GENRES[0].categories)
 // maps to the 'chimal' brand; everything else falls through to its own

@@ -7,7 +7,7 @@ let currentChannel = null;
 // js/router.js) may have left --red overridden on <html>, which the
 // #page-content swap never resets by itself. Duplicated per-file constant,
 // same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/theme.css)
+const DEFAULT_RED = '#F04455';
 
 // This script only ever loads on a page functions/[slug].js served — the
 // site's root-level channel profile route — so the first (only) path
