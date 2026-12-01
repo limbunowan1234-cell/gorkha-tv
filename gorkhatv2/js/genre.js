@@ -20,7 +20,6 @@ function init() {
   }
 
   applyTheme(genre);
-  renderDivisionNav(genre);
   renderSubnav(genre);
 
   if (genre.kind === 'top10_top100') loadTop10Top100(genre);
@@ -39,6 +38,10 @@ function applyTheme(genre) {
   document.documentElement.dataset.brand = DATA_BRAND[genre.slug] || '';
   document.documentElement.style.setProperty('--terrace-pattern', `url(/patterns/${brand}-terrace-pattern.svg)`);
   document.getElementById('genre-label').textContent = genre.label;
+  document.querySelectorAll('.site-nav .nav-div').forEach((link) => {
+    if (link.dataset.div === DATA_BRAND[genre.slug]) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 
   const subEl = document.getElementById('genre-sub');
   // GorkhaTV Bulletin is editorially credited to Khabar Darjeeling — links
@@ -59,19 +62,6 @@ function applyTheme(genre) {
 // CHIMAL's 5 underlying categories, for its subnav's per-category links —
 // matches genres.js's GENRES[0].categories exactly.
 const CATEGORY_LABEL = { movies: 'Movies', shortfilms: 'Short Films', comedy: 'Comedy', entertainment: 'Entertainment', vlogs: 'Vlogs', magic: 'Magic' };
-
-function renderDivisionNav(genre) {
-  const nav = document.getElementById('genre-division-nav');
-  if (!nav) return;
-
-  nav.innerHTML = GENRES.map((item) => {
-    const active = item.slug === genre.slug;
-    return `<a class="genre-division-link${active ? ' active' : ''}" href="${escapeHtml(item.href)}" style="--division-color:${escapeHtml(item.color)}"${active ? ' aria-current="page"' : ''}>
-      <span class="genre-division-dot" aria-hidden="true"></span>
-      <span>${escapeHtml(item.label)}</span>
-    </a>`;
-  }).join('');
-}
 
 // Sticky quick-jump menu (genre.html's #genre-subnav) — same-page items
 // (data-anchor) scroll to an existing section and get their active state
