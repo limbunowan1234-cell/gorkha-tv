@@ -103,6 +103,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <!-- NAV -->
 <nav class="site-nav" aria-label="Main">
   <a href="/" class="logo-svg site-logo" aria-label="Gorkha TV home"><img src="/logo-circle.png" alt="" class="site-logo-mark" width="34" height="34"><span class="site-logo-word">Gorkha TV</span></a>
@@ -123,8 +125,9 @@
 </nav>
 
 <div id="page-content">
+<main id="main-content">
 <!-- HERO -->
-<section class="hero">
+<section class="hero" aria-label="Featured videos" aria-roledescription="carousel">
   <div class="hero-bg" id="hero-bg"></div>
   <div class="hero-gradient"></div>
   <div class="hero-content">
@@ -145,7 +148,19 @@
       </button>
     </div>
   </div>
-  <div class="hero-dots" id="hero-dots"></div>
+  <div class="hero-controls" role="group" aria-label="Featured video controls" hidden>
+    <button class="hero-control-btn hero-previous" id="hero-previous" type="button" aria-label="Previous featured video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="hero-dots" id="hero-dots" role="group" aria-label="Choose a featured video"></div>
+    <button class="hero-control-btn hero-next" id="hero-next" type="button" aria-label="Next featured video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="hero-control-btn hero-toggle" id="hero-toggle" type="button" aria-label="Pause featured video rotation">
+      <svg class="hero-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+      <svg class="hero-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
 </section>
 
 <!-- PRODUCT MENU (branded hero banners — replaces the old plain-text genre
@@ -153,19 +168,16 @@
 <div class="genre-banners" id="genre-pills"></div>
 
 <!-- CATEGORY PILLS -->
-<div class="cats-bar" id="cats-bar"></div>
-
-<!-- COMPACT CREATOR CTA BANNER -->
-<div style="max-width:1400px;margin:0 auto;padding:0 24px;">
-  <div class="creator-banner">
-    <h2 class="creator-banner-title">🎬 Are You a Darjeeling-Region Creator?</h2>
-    <p class="creator-banner-subtitle">Submit your YouTube channel and get discovered by the region.</p>
-    <div class="creator-buttons">
-      <a href="/pages/submit-channel" class="creator-btn">🚀 Submit Your Channel</a>
-      <a href="https://wa.me/917557051046" target="_blank" class="creator-btn creator-btn-secondary">💬 Ask Questions</a>
+<section class="discovery-tools" aria-labelledby="discovery-title">
+  <div class="discovery-heading">
+    <div>
+      <span class="section-kicker">Explore Gorkha TV</span>
+      <h2 id="discovery-title">Find your next story</h2>
     </div>
+    <p>Browse the hills by topic, from local news to music, food and film.</p>
   </div>
-</div>
+  <div class="cats-bar" id="cats-bar" aria-label="Browse by category"></div>
+</section>
 
 <!-- CONTINUE WATCHING (personalized — hidden until there's real watch history) -->
 <div class="row" id="continue-watching-section" style="display:none;">
@@ -224,34 +236,53 @@
   <div class="cards-scroll" id="creators-row"></div>
 </div>
 
+<!-- CREATOR CTA -->
+<section class="creator-promo" aria-labelledby="creator-promo-title">
+  <div class="creator-banner">
+    <div class="creator-banner-copy">
+      <span class="section-kicker">Made in the hills</span>
+      <h2 class="creator-banner-title" id="creator-promo-title">Are you a Darjeeling-region creator?</h2>
+      <p class="creator-banner-subtitle">Submit your YouTube channel and help more people discover your work.</p>
+    </div>
+    <div class="creator-buttons">
+      <a href="/pages/submit-channel" class="creator-btn">Submit your channel</a>
+      <a href="https://wa.me/917557051046" target="_blank" rel="noopener" class="creator-btn creator-btn-secondary">Ask us a question</a>
+    </div>
+  </div>
+</section>
+
 <!-- BENEFITS & TIMELINE SECTION -->
-<div style="background: linear-gradient(135deg, rgba(229,9,20,0.12) 0%, rgba(200,150,42,0.08) 100%); border-top: 1px solid rgba(229,9,20,0.25); border-bottom: 1px solid rgba(229,9,20,0.25); padding: 40px 24px;">
-  <div style="max-width:1400px; margin: 0 auto;">
-    <h3 style="text-align: center; font-size: 24px; font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; color: #f0f0f0; margin-bottom: 32px;">Why Join GorkhaTV?</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
-      <div style="background: rgba(26, 26, 26, 0.6); border: 1px solid rgba(230, 9, 20, 0.2); border-radius: 6px; padding: 20px; text-align: center;">
-        <div style="font-size: 28px; margin-bottom: 12px;">📺</div>
-        <div style="font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 6px;">Regional Discovery</div>
-        <div style="font-size: 12px; color: #999;">Get found by viewers looking specifically for Darjeeling-hills content</div>
+<section class="benefits-section" aria-labelledby="benefits-title">
+  <div class="benefits-inner">
+    <div class="benefits-heading">
+      <span class="section-kicker">A platform for the region</span>
+      <h2 id="benefits-title">Why Gorkha TV?</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">📺</div>
+        <div class="benefit-title">Regional discovery</div>
+        <div class="benefit-copy">Find the stories and creators shaping the Darjeeling hills.</div>
       </div>
-      <div style="background: rgba(26, 26, 26, 0.6); border: 1px solid rgba(230, 9, 20, 0.2); border-radius: 6px; padding: 20px; text-align: center;">
-        <div style="font-size: 28px; margin-bottom: 12px;">🎥</div>
-        <div style="font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 6px;">Your Videos Stay on YouTube</div>
-        <div style="font-size: 12px; color: #999;">We link to your channel and embed the official YouTube player — nothing is re-hosted</div>
+      <div class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">🎥</div>
+        <div class="benefit-title">Your videos stay on YouTube</div>
+        <div class="benefit-copy">We link to channels and use the official YouTube player. Nothing is re-hosted.</div>
       </div>
-      <div style="background: rgba(26, 26, 26, 0.6); border: 1px solid rgba(230, 9, 20, 0.2); border-radius: 6px; padding: 20px; text-align: center;">
-        <div style="font-size: 28px; margin-bottom: 12px;">🔄</div>
-        <div style="font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 6px;">Automatic Updates</div>
-        <div style="font-size: 12px; color: #999;">Once approved, new uploads are discovered automatically</div>
+      <div class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">🔄</div>
+        <div class="benefit-title">Fresh uploads</div>
+        <div class="benefit-copy">Approved channels are checked for new videos automatically.</div>
       </div>
-      <div style="background: rgba(26, 26, 26, 0.6); border: 1px solid rgba(230, 9, 20, 0.2); border-radius: 6px; padding: 20px; text-align: center;">
-        <div style="font-size: 28px; margin-bottom: 12px;">📢</div>
-        <div style="font-size: 14px; font-weight: 700; color: #f0f0f0; margin-bottom: 6px;">Featured Placement</div>
-        <div style="font-size: 12px; color: #999;">Standout channels get featured on the homepage</div>
+      <div class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">📢</div>
+        <div class="benefit-title">A place to be featured</div>
+        <div class="benefit-copy">Standout local channels can reach new audiences on the homepage.</div>
       </div>
     </div>
   </div>
-</div>
+</section>
+</main>
 
 <!-- FOOTER -->
 <footer class="site-footer">

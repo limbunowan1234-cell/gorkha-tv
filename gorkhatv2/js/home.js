@@ -28,6 +28,9 @@ const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/th
 let heroItems = [];
 let heroIndex = 0;
 let heroTimer = null;
+let heroPaused = false;
+let heroPointerInside = false;
+let heroFocused = false;
 
 function initApp() {
   // This module is re-imported fresh on every router transition landing on
@@ -38,7 +41,7 @@ function initApp() {
   // same closure that owns heroTimer, is what lets the router actually
   // stop it when the viewer navigates away (same pattern js/watch.js uses
   // for its own timers).
-  registerTeardown(() => clearInterval(heroTimer));
+  registerTeardown(stopHeroTimer);
 
   // Home has no theme of its own — a Beats/genre page arriving via the
   // router may have left --red overridden on <html>, which the
@@ -53,6 +56,7 @@ function initApp() {
   initCategoryPills();
   initSearch();
   initAuthNav();
+  initHeroControls();
   initHeroSwipe();
 }
 
@@ -196,20 +200,77 @@ function renderHero() {
   const dotsEl = document.getElementById('hero-dots');
   if (dotsEl) {
     dotsEl.innerHTML = heroItems
-      .map((_, i) => `<div onclick="window.__gtvGoHero(${i})" style="width:${i === heroIndex ? '24' : '8'}px;height:8px;border-radius:4px;background:${i === heroIndex ? 'var(--red)' : 'rgba(255,255,255,0.25)'};cursor:pointer;transition:all 0.3s;"></div>`)
+      .map((_, i) => `<button class="hero-dot${i === heroIndex ? ' active' : ''}" type="button" data-hero-index="${i}" aria-label="Show featured video ${i + 1}"${i === heroIndex ? ' aria-current="true"' : ''}></button>`)
       .join('');
+  }
+  const controls = document.querySelector('.hero-controls');
+  if (controls) controls.hidden = heroItems.length < 2;
+}
+
+function goToHero(index) {
+  if (!heroItems.length) return;
+  heroIndex = (index + heroItems.length) % heroItems.length;
+  renderHero();
+  startHeroTimer();
+}
+
+window.__gtvGoHero = goToHero;
+
+function stopHeroTimer() {
+  clearInterval(heroTimer);
+  heroTimer = null;
+}
+
+function initHeroControls() {
+  const hero = document.querySelector('.hero');
+  const previous = document.getElementById('hero-previous');
+  const next = document.getElementById('hero-next');
+  const toggle = document.getElementById('hero-toggle');
+  const dots = document.getElementById('hero-dots');
+  if (!hero) return;
+
+  hero.addEventListener('pointerenter', () => {
+    heroPointerInside = true;
+    stopHeroTimer();
+  });
+  hero.addEventListener('pointerleave', () => {
+    heroPointerInside = false;
+    startHeroTimer();
+  });
+  hero.addEventListener('focusin', () => {
+    heroFocused = true;
+    stopHeroTimer();
+  });
+  hero.addEventListener('focusout', (event) => {
+    if (!hero.contains(event.relatedTarget)) {
+      heroFocused = false;
+      startHeroTimer();
+    }
+  });
+  previous?.addEventListener('click', () => goToHero(heroIndex - 1));
+  next?.addEventListener('click', () => goToHero(heroIndex + 1));
+  dots?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-hero-index]');
+    if (button) goToHero(Number(button.dataset.heroIndex));
+  });
+
+  if (toggle && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    toggle.hidden = true;
+  } else {
+    toggle?.addEventListener('click', () => {
+      heroPaused = !heroPaused;
+      toggle.classList.toggle('is-paused', heroPaused);
+      toggle.setAttribute('aria-label', heroPaused ? 'Resume featured video rotation' : 'Pause featured video rotation');
+      if (heroPaused) stopHeroTimer();
+      else startHeroTimer();
+    });
   }
 }
 
-window.__gtvGoHero = (i) => {
-  heroIndex = i;
-  renderHero();
-  clearInterval(heroTimer);
-  startHeroTimer();
-};
-
 function startHeroTimer() {
-  if (heroItems.length <= 1) return;
+  stopHeroTimer();
+  if (heroItems.length <= 1 || heroPaused || heroPointerInside || heroFocused) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   heroTimer = setInterval(() => {
     heroIndex = (heroIndex + 1) % heroItems.length;
     renderHero();
@@ -235,10 +296,7 @@ function initHeroSwipe() {
     const dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return; // too short, or more vertical than horizontal — not a swipe
 
-    heroIndex = dx < 0 ? (heroIndex + 1) % heroItems.length : (heroIndex - 1 + heroItems.length) % heroItems.length;
-    renderHero();
-    clearInterval(heroTimer);
-    startHeroTimer();
+    goToHero(dx < 0 ? heroIndex + 1 : heroIndex - 1);
   }, { passive: true });
 }
 
