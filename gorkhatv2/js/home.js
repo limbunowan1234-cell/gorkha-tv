@@ -81,12 +81,11 @@ function renderGenrePills() {
     (g) => {
       // Resized variants (640/1280 WebP + a 1280 JPEG fallback) — the
       // 1920px originals are 300-490 KB each and only stay for genre pages'
-      // og:image. Banners show 2-up on desktop (~650px) and full-width on
-      // phones. Shown 4-up on desktop, 2-up on tablets, 1-up on phones.
+      // og:image. Banners show four-up on desktop and a compact rail on phones.
       const base = `/images/menu-banners/${BANNER_IMAGE[g.slug]}`;
       const caption = BANNER_CAPTION[g.slug];
       return `<a class="genre-banner" href="${g.href}" style="--div-color: ${caption.color}"><picture>
-        <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="(max-width: 560px) 100vw, (max-width: 1200px) 50vw, 340px">
+        <source type="image/webp" srcset="${base}-640.webp 640w, ${base}-1280.webp 1280w" sizes="(max-width: 560px) 220px, (max-width: 1200px) 50vw, 340px">
         <img src="${base}-1280.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
       </picture><span class="genre-banner-caption"><span class="genre-banner-name">${escapeHtml(g.label)}</span><span class="genre-banner-tagline">${escapeHtml(caption.line)}</span></span></a>`;
     }
