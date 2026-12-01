@@ -18,8 +18,8 @@
 // winning over the server-injected window.__GENRE meant the tagline never
 // reached the page before, since this array never carried the field).
 export const GENRES = [
-  { slug: 'chimal', categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#89602B', kind: 'multi_trending_latest', href: '/genre/chimal', tagline: 'The home of Gorkha entertainment.' },
-  { slug: 'news', category: 'news', label: 'KHABAR', color: '#356276', kind: 'trending_latest', href: '/genre/news', tagline: 'Breaking news and updates from the Darjeeling hills, powered by Khabar Darjeeling.' },
-  { slug: 'music', category: 'music', label: 'SWARA', color: '#934A63', kind: 'top10_top100', href: '/genre/music', tagline: 'The home for all songs of Gorkha.' },
-  { slug: 'shorts', category: null, label: 'UKAALI', color: '#346947', kind: 'external', href: '/pages/feed' },
+  { slug: 'chimal', categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#97611F', kind: 'multi_trending_latest', href: '/genre/chimal', tagline: 'The home of Gorkha entertainment.' },
+  { slug: 'news', category: 'news', label: 'KHABAR', color: '#176F82', kind: 'trending_latest', href: '/genre/news', tagline: 'Breaking news and updates from the Darjeeling hills, powered by Khabar Darjeeling.' },
+  { slug: 'music', category: 'music', label: 'SWARA', color: '#A44463', kind: 'top10_top100', href: '/genre/music', tagline: 'The home for all songs of Gorkha.' },
+  { slug: 'shorts', category: null, label: 'UKAALI', color: '#2B745A', kind: 'external', href: '/pages/feed' },
 ];
