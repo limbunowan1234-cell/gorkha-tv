@@ -156,12 +156,19 @@
 <div id="page-content">
 <!-- BREADCRUMB-PLACEHOLDER --><!-- filled server-side by functions/genre/[slug].js -->
 
-<div class="genre-hero">
-  <h1 class="genre-hero-label" id="genre-label">Loading…</h1>
-  <p class="genre-hero-sub" id="genre-sub"></p>
-</div>
+<header class="genre-hero">
+  <div class="genre-hero-inner">
+    <div class="genre-hero-copy">
+      <span class="genre-eyebrow">Gorkha TV <span aria-hidden="true">/</span> A division of the hills</span>
+      <h1 class="genre-hero-label" id="genre-label">Loading…</h1>
+      <p class="genre-hero-sub" id="genre-sub"></p>
+    </div>
+    <a class="genre-browse-link" href="/pages/browse">Explore all videos <span aria-hidden="true">→</span></a>
+  </div>
+  <nav class="genre-division-nav" id="genre-division-nav" aria-label="Explore Gorkha TV divisions"></nav>
+</header>
 
-<nav class="genre-subnav" id="genre-subnav"></nav>
+<nav class="genre-subnav" id="genre-subnav" aria-label="Explore genre sections"></nav>
 
 <div class="genre-wrap">
   <div class="genre-feature" id="genre-feature"></div>

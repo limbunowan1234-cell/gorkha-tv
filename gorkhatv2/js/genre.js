@@ -21,6 +21,7 @@ function init() {
   }
 
   applyTheme(genre);
+  renderDivisionNav(genre);
   renderSubnav(genre);
 
   if (genre.kind === 'top10_top100') loadTop10Top100(genre);
@@ -58,6 +59,19 @@ function applyTheme(genre) {
 // CHIMAL's 5 underlying categories, for its subnav's per-category links —
 // matches genres.js's GENRES[0].categories exactly.
 const CATEGORY_LABEL = { movies: 'Movies', shortfilms: 'Short Films', comedy: 'Comedy', entertainment: 'Entertainment', vlogs: 'Vlogs', magic: 'Magic' };
+
+function renderDivisionNav(genre) {
+  const nav = document.getElementById('genre-division-nav');
+  if (!nav) return;
+
+  nav.innerHTML = GENRES.map((item) => {
+    const active = item.slug === genre.slug;
+    return `<a class="genre-division-link${active ? ' active' : ''}" href="${escapeHtml(item.href)}" style="--division-color:${escapeHtml(item.color)}"${active ? ' aria-current="page"' : ''}>
+      <span class="genre-division-dot" aria-hidden="true"></span>
+      <span>${escapeHtml(item.label)}</span>
+    </a>`;
+  }).join('');
+}
 
 // Sticky quick-jump menu (genre.html's #genre-subnav) — same-page items
 // (data-anchor) scroll to an existing section and get their active state
@@ -121,8 +135,12 @@ function setupSubnavScrollSpy() {
         if (!entry.isIntersecting) continue;
         const match = sections.find((s) => s.el === entry.target);
         if (match) {
-          links.forEach((l) => l.classList.remove('active'));
+          links.forEach((l) => {
+            l.classList.remove('active');
+            l.removeAttribute('aria-current');
+          });
           match.link.classList.add('active');
+          match.link.setAttribute('aria-current', 'location');
         }
       }
     },
@@ -130,6 +148,7 @@ function setupSubnavScrollSpy() {
   );
   sections.forEach((s) => observer.observe(s.el));
   links[0].classList.add('active'); // sensible default before any scroll/intersection fires
+  links[0].setAttribute('aria-current', 'location');
 }
 
 // Region-wise Top 10s, within this genre only — every genre page gets these
