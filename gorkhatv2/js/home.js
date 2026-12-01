@@ -1,12 +1,10 @@
-import { apiFetch, ytThumb, watchUrl, categoryUrl, escapeHtml, videoCardHTML, numberedCardHTML, continueWatchingCardHTML, creatorCardHTML } from './api.js';
+import { apiFetch, ytThumb, watchUrl, categoryUrl, escapeHtml, videoCardHTML, continueWatchingCardHTML, creatorCardHTML } from './api.js';
 import { initAuthNav } from './auth.js';
 import { GENRES } from './genres.js';
 import { registerTeardown, navigate } from './router.js';
 import { loaderHTML } from './loader.js';
 import { fetchMagic, magicCardsHTML } from './productFeatures.js';
 
-const LOCATION_EMOJI = { Darjeeling: '🏔️', Kalimpong: '🌄', Kurseong: '🌿', Mirik: '🌸', Siliguri: '🏙️', Sikkim: '🏞️' };
-const CATEGORY_EMOJI = { movies: '🎞️', webseries: '📺', shortfilms: '🎬', comedy: '😂', vlogs: '🎥', travel: '🌍', food: '🍜', culture: '🎭', music: '🎵', interviews: '🎤', entertainment: '🍿', sports: '⚽', events: '🎉', magic: '🪄' };
 const LOCATIONS = ['Darjeeling', 'Kalimpong', 'Kurseong', 'Mirik', 'Siliguri', 'Sikkim'];
 // Movies/Web Series/Short Films/Comedy/Vlogs/Travel lead the category-rows
 // section — the "premium content" prioritization the homepage redesign
@@ -23,7 +21,7 @@ const CATEGORY_LABEL_OVERRIDES = { webseries: 'Web Series', shortfilms: 'Short F
 // categoryUrl(slug) as normal.
 const CATEGORY_LINK_OVERRIDES = { music: '/pages/chart.html' };
 // Duplicated per-file constant, same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#C27C55'; // copper — the sitewide default accent (css/theme.css)
+const DEFAULT_RED = '#A74435'; // terracotta — the editorial Gorkha TV accent (css/theme.css)
 
 let heroItems = [];
 let heroIndex = 0;
@@ -48,6 +46,7 @@ function initApp() {
   // #page-content swap alone never resets (see js/chart.js's own comment
   // on the same fix).
   document.documentElement.style.setProperty('--red', DEFAULT_RED);
+  document.body.style.setProperty('--red', DEFAULT_RED);
   document.documentElement.dataset.brand = 'gorkhatv';
   document.documentElement.style.setProperty('--terrace-pattern', 'url(/patterns/gorkhatv-terrace-pattern.svg)');
 
@@ -136,7 +135,7 @@ async function loadPersonalizedRows() {
 
     const likedSection = document.getElementById('because-you-liked-section');
     if (becauseYouLiked && becauseYouLiked.items.length) {
-      document.getElementById('because-you-liked-title').textContent = `✨ ${becauseYouLiked.label}`;
+      document.getElementById('because-you-liked-title').textContent = becauseYouLiked.label;
       likedSection.style.display = '';
       document.getElementById('because-you-liked-row').innerHTML = becauseYouLiked.items.map(videoCardHTML).join('');
     } else {
@@ -319,16 +318,13 @@ function renderLocationRows(byLocation) {
   const wrap = document.getElementById('location-rows');
   if (!wrap) return;
   const rows = LOCATIONS.filter((loc) => (byLocation[loc] || []).length).map((loc) => ({
-    title: `${LOCATION_EMOJI[loc] || ''} Top 10 ${loc}`,
+    title: `From ${loc}`,
     link: `/location/${encodeURIComponent(loc)}`,
     items: byLocation[loc],
   }));
   wrap.innerHTML = rows.map((row, i) => rowHTML(`loc-row-${i}`, row)).join('');
   rows.forEach((row, i) => {
-    // Netflix-style numbered treatment — these rows are genuinely ranked
-    // (see functions/api/home.js), so the giant rank number is honest, not
-    // just decorative.
-    document.getElementById(`loc-row-${i}`).innerHTML = row.items.map((v, idx) => numberedCardHTML(v, idx + 1)).join('');
+    document.getElementById(`loc-row-${i}`).innerHTML = row.items.map(videoCardHTML).join('');
   });
 }
 
@@ -362,14 +358,14 @@ function renderCategoryRows(byCategory) {
     .map((slug) => {
       const label = CATEGORY_LABEL_OVERRIDES[slug] || slug.charAt(0).toUpperCase() + slug.slice(1);
       return {
-        title: `${CATEGORY_EMOJI[slug] || ''} Top 10 ${label}`,
+        title: `Explore ${label}`,
         link: CATEGORY_LINK_OVERRIDES[slug] || categoryUrl(slug),
         items: byCategory[slug],
       };
     });
   wrap.innerHTML = rows.map((row, i) => rowHTML(`cat-row-${i}`, row)).join('');
   rows.forEach((row, i) => {
-    document.getElementById(`cat-row-${i}`).innerHTML = row.items.map((v, idx) => numberedCardHTML(v, idx + 1)).join('');
+    document.getElementById(`cat-row-${i}`).innerHTML = row.items.map(videoCardHTML).join('');
   });
 }
 

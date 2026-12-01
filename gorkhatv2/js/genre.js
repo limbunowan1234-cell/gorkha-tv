@@ -5,7 +5,6 @@ import { setQueue } from './queue.js';
 import { navigate } from './router.js';
 import { renderWaveHero, renderCinemaHero, renderNewsFeature, newsListHTML, loadMagicRow, playList } from './productFeatures.js';
 
-const LOCATION_EMOJI = { Darjeeling: '🏔️', Kalimpong: '🌄', Kurseong: '🌿', Mirik: '🌸', Siliguri: '🏙️', Sikkim: '🏞️' };
 const LOCATIONS = ['Darjeeling', 'Kalimpong', 'Kurseong', 'Mirik', 'Siliguri', 'Sikkim'];
 
 function init() {
@@ -35,6 +34,7 @@ const DATA_BRAND = { chimal: 'chimal', news: 'khabar', music: 'swara' };
 
 function applyTheme(genre) {
   document.documentElement.style.setProperty('--red', genre.color);
+  document.body.style.setProperty('--red', genre.color);
   const brand = DATA_BRAND[genre.slug] || 'gorkhatv';
   document.documentElement.dataset.brand = DATA_BRAND[genre.slug] || '';
   document.documentElement.style.setProperty('--terrace-pattern', `url(/patterns/${brand}-terrace-pattern.svg)`);
@@ -86,21 +86,21 @@ function renderSubnav(genre) {
 
   const items = [];
   if (genre.kind === 'top10_top100') {
-    items.push({ label: '🎵 Top 10', anchor: '#genre-primary-section' });
-    items.push({ label: '💯 Top 100', href: '../pages/chart.html' });
+    items.push({ label: 'This week', anchor: '#genre-primary-section' });
+    items.push({ label: 'Top 100', href: '../pages/chart.html' });
     // Top 20 Artists lives on the chart page; a query (not #hash) because
     // js/router.js keeps the search string on in-app navigation but drops the hash.
-    items.push({ label: '🏆 Top Artists', href: '/pages/chart.html?view=artists' });
-    items.push({ label: '🌍 By Region', anchor: '#genre-location-rows' });
+    items.push({ label: 'Artists', href: '/pages/chart.html?view=artists' });
+    items.push({ label: 'By place', anchor: '#genre-location-rows' });
   } else {
-    items.push({ label: '🔥 Trending', anchor: '#genre-primary-section' });
-    items.push({ label: '🆕 Latest', anchor: '#genre-secondary-section' });
-    items.push({ label: '🌍 By Region', anchor: '#genre-location-rows' });
+    items.push({ label: 'Popular', anchor: '#genre-primary-section' });
+    items.push({ label: 'Latest', anchor: '#genre-secondary-section' });
+    items.push({ label: 'By place', anchor: '#genre-location-rows' });
     if (genre.kind === 'multi_trending_latest') {
       for (const cat of genre.categories) {
         // Magic is mostly Shorts, which the /category browse route excludes,
         // so its tab jumps to this page's Magic row instead.
-        if (cat === 'magic') items.push({ label: '🪄 Magic', anchor: '#genre-magic-section' });
+        if (cat === 'magic') items.push({ label: 'Magic', anchor: '#genre-magic-section' });
         else items.push({ label: CATEGORY_LABEL[cat] || cat, href: `../category/${cat}` });
       }
     }
@@ -163,7 +163,7 @@ function renderLocationRows(genre, byLocation) {
   const seeAllQuery = genre.category ? `category=${encodeURIComponent(genre.category)}&location=` : 'location=';
   const rows = LOCATIONS.filter((loc) => (byLocation[loc] || []).length).map((loc) => ({
     loc,
-    title: `${LOCATION_EMOJI[loc] || ''} Top 10 ${loc}`,
+    title: `From ${loc}`,
     link: `../pages/browse?${seeAllQuery}${encodeURIComponent(loc)}`,
     items: byLocation[loc],
   }));
@@ -191,8 +191,8 @@ async function loadTrendingLatest(genre) {
   const secondaryTitle = document.getElementById('genre-secondary-title');
   const secondaryRow = document.getElementById('genre-secondary-row');
 
-  primaryTitle.textContent = `🔥 Trending in ${genre.label}`;
-  secondaryTitle.textContent = `🆕 Latest ${genre.label}`;
+  primaryTitle.textContent = `Popular in ${genre.label}`;
+  secondaryTitle.textContent = `Latest ${genre.label}`;
 
   try {
     const { trending, latest, byLocation } = await apiFetch(`/genre/${genre.category}`);
@@ -246,8 +246,8 @@ async function loadMultiTrendingLatest(genre) {
   const secondaryTitle = document.getElementById('genre-secondary-title');
   const secondaryRow = document.getElementById('genre-secondary-row');
 
-  primaryTitle.textContent = `🔥 Trending on ${genre.label}`;
-  secondaryTitle.textContent = `🆕 Latest on ${genre.label}`;
+  primaryTitle.textContent = `Popular on ${genre.label}`;
+  secondaryTitle.textContent = `Latest on ${genre.label}`;
 
   try {
     const results = await Promise.all(genre.categories.map((cat) => apiFetch(`/genre/${cat}`).catch(() => ({ trending: [], latest: [], byLocation: {} }))));
@@ -299,7 +299,7 @@ async function loadMultiTrendingLatest(genre) {
 // Latest, with a "See All 100" CTA pointing at the full ranked chart
 // (pages/chart.html, already built) rather than duplicating that list here.
 async function loadTop10Top100(genre) {
-  document.getElementById('genre-primary-title').textContent = `🎵 Top 10 This Week — ${genre.label}`;
+  document.getElementById('genre-primary-title').textContent = `This week on ${genre.label}`;
   document.getElementById('genre-secondary-section').style.display = 'none';
   document.getElementById('genre-cta-wrap').style.display = '';
 
