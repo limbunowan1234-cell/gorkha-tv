@@ -5,6 +5,7 @@
 
 import { escapeHtml, showToast } from './api.js';
 import { icon } from './icons.js';
+import { initBrandNav } from './brandNav.js';
 
 let currentUser = null;
 
@@ -13,6 +14,7 @@ export function getCurrentUser() {
 }
 
 export async function initAuthNav() {
+  initBrandNav();
   pingActivity(); // fire-and-forget, runs on every public page load — powers admin analytics (DAU/MAU)
 
   const navRight = document.getElementById('nav-right');

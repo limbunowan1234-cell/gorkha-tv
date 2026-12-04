@@ -1,6 +1,6 @@
 import { json, errorResponse } from '../../shared/http.js';
-import { resolveSessionKey, getShortsAffinity } from '../../shared/db.js';
-import { SHORTS_RANKING_WEIGHTS } from '../../shared/constants.js';
+import { resolveSessionKey, getShortsAffinity, getVideoAffinity } from '../../shared/db.js';
+import { SHORTS_RANKING_WEIGHTS, SHORTS_RANKING_WEIGHTS_PERSONAL, SHORTS_VIDEO_AFFINITY_FACTOR } from '../../shared/constants.js';
 
 // Shorts feed — deliberately separate from /api/videos so the vertical
 // swipe feed never mixes with the landscape browse rows. Cursor-paginated
@@ -40,7 +40,7 @@ export async function onRequestGet(context) {
     // lower-ranked candidates this call are deprioritized rather than
     // resurfacing immediately — that's the intended effect of personalizing,
     // not a bug.
-    const poolSize = limit * 4;
+    const poolSize = limit * 6;
     const { results: pool } = await env.DB.prepare(`SELECT ${SHORT_COLUMNS} FROM videos ${where} ORDER BY published_at DESC LIMIT ?`)
       .bind(...binds, poolSize)
       .all();
@@ -52,9 +52,13 @@ export async function onRequestGet(context) {
     }
 
     const { sessionKey, setCookieHeader } = await resolveSessionKey(env.DB, request);
-    const affinity = await getShortsAffinity(env.DB, sessionKey);
+    const [shortsAffinity, videoAffinity] = await Promise.all([
+      getShortsAffinity(env.DB, sessionKey),
+      getVideoAffinity(env.DB, sessionKey).catch(() => ({ category: new Map(), channel: new Map() })),
+    ]);
+    const affinity = mergeAffinity(shortsAffinity, videoAffinity);
 
-    const ranked = rankPool(pool, affinity).slice(0, limit);
+    const ranked = spreadChannels(rankPool(pool, affinity)).slice(0, limit);
 
     return json(
       { shorts: ranked, nextCursor },
@@ -80,14 +84,17 @@ function rankPool(pool, affinity) {
   const categoryNorm = normalizer(pool.map((v) => (v.category ? affinity.category.get(v.category) ?? 0 : 0)));
   const channelNorm = normalizer(pool.map((v) => affinity.channel.get(v.youtube_channel_id) ?? 0));
 
-  const w = SHORTS_RANKING_WEIGHTS;
+  const hasHistory = affinity.category.size > 0 || affinity.channel.size > 0;
+  const w = hasHistory ? SHORTS_RANKING_WEIGHTS_PERSONAL : SHORTS_RANKING_WEIGHTS;
   const scored = pool.map((v, index) => {
     const recencyScore = pool.length > 1 ? 1 - index / (pool.length - 1) : 1;
     const combined =
       w.recency * recencyScore +
       w.engagement * engagementNorm(engagementOf(v)) +
       w.categoryAffinity * categoryNorm(v.category ? affinity.category.get(v.category) ?? 0 : 0) +
-      w.channelAffinity * channelNorm(affinity.channel.get(v.youtube_channel_id) ?? 0);
+      w.channelAffinity * channelNorm(affinity.channel.get(v.youtube_channel_id) ?? 0) +
+      // a little shuffle, so the endless feed's next loop isn't an exact replay
+      Math.random() * 0.04;
     return { v, combined };
   });
 
@@ -104,4 +111,29 @@ function normalizer(values) {
   const max = Math.max(0, ...values);
   const range = max - min || 1;
   return (value) => (value - min) / range;
+}
+
+// Shorts-feed signals at full strength plus regular-video signals at
+// SHORTS_VIDEO_AFFINITY_FACTOR, per category and per channel.
+function mergeAffinity(shorts, videos) {
+  const merged = { category: new Map(shorts.category), channel: new Map(shorts.channel) };
+  for (const dim of ['category', 'channel']) {
+    for (const [value, score] of videos[dim]) {
+      merged[dim].set(value, (merged[dim].get(value) ?? 0) + score * SHORTS_VIDEO_AFFINITY_FACTOR);
+    }
+  }
+  return merged;
+}
+
+// Keeps the ranked order but avoids two reels from the same channel back to
+// back where another channel's reel can go in between.
+function spreadChannels(ranked) {
+  const out = [];
+  const rest = [...ranked];
+  while (rest.length) {
+    const last = out[out.length - 1]?.youtube_channel_id;
+    const i = rest.findIndex((v) => !last || v.youtube_channel_id !== last);
+    out.push(rest.splice(i === -1 ? 0 : i, 1)[0]);
+  }
+  return out;
 }

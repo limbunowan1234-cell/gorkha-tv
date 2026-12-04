@@ -153,6 +153,20 @@ export const SHORTS_RANKING_WEIGHTS = {
   channelAffinity: 0.15,
 };
 
+// Used instead once a viewer has any taste signal (from Shorts or from
+// regular videos they watched or saved): what they like leads, with recency
+// and engagement still in the mix so the feed doesn't narrow to one channel.
+export const SHORTS_RANKING_WEIGHTS_PERSONAL = {
+  recency: 0.2,
+  engagement: 0.2,
+  categoryAffinity: 0.35,
+  channelAffinity: 0.25,
+};
+
+// How much a regular-video signal (video_affinity) counts toward Shorts
+// ranking, relative to a signal from the Shorts feed itself.
+export const SHORTS_VIDEO_AFFINITY_FACTOR = 0.5;
+
 // Points added to video_affinity.score — regular-video equivalent of
 // SHORTS_AFFINITY_WEIGHTS above. Regular videos don't have a "skip" signal
 // the way a swipe feed does (opening a watch page is already a deliberate

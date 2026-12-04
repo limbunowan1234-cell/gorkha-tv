@@ -2,7 +2,7 @@
 // product's theme color/label plus SEO/OG meta tags server-side, same SSR
 // pattern as functions/category/[cat].js. Only the real page-backed products
 // live here (CHIMAL/KHABAR/SWARA); UKAALI (shorts) is a themed link straight
-// to the existing pages/feed.html, not a page of its own — see
+// to the /shorts swipe view, not a page of its own — see
 // gorkhatv2/js/genres.js.
 import { stripDefaultSeoTags, breadcrumbJsonLd, breadcrumbHTML } from '../../shared/http.js';
 

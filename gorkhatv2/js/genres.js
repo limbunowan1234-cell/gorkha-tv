@@ -10,7 +10,7 @@
 // merged feed (kind: 'multi_trending_latest', see genre.js's
 // loadMultiTrendingLatest()) — there's no single-category route for it.
 // UKAALI (shorts) isn't a `videos.category` at all — content_type='short' is
-// a separate dimension with its own existing destination (pages/feed,
+// a separate dimension with its own existing destination (/shorts,
 // see mobileNav.js) — so its entry here is just a themed link, no genre page.
 // tagline: kept in sync with functions/genre/[slug].js's GENRE_CONFIG —
 // this copy is what genre.js's applyTheme() actually renders into
@@ -21,5 +21,5 @@ export const GENRES = [
   { slug: 'chimal', categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#F5B041', kind: 'multi_trending_latest', href: '/genre/chimal', tagline: 'The home of Gorkha entertainment.' },
   { slug: 'news', category: 'news', label: 'KHABAR', color: '#5AA9FF', kind: 'trending_latest', href: '/genre/news', tagline: 'Breaking news and updates from the Darjeeling hills, powered by Khabar Darjeeling.' },
   { slug: 'music', category: 'music', label: 'SWARA', color: '#FF6FAE', kind: 'top10_top100', href: '/genre/music', tagline: 'The home for all songs of Gorkha.' },
-  { slug: 'shorts', category: null, label: 'UKAALI', color: '#34D6A3', kind: 'external', href: '/pages/feed' },
+  { slug: 'shorts', category: null, label: 'UKAALI', color: '#34D6A3', kind: 'external', href: '/shorts' },
 ];
