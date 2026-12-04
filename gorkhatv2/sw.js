@@ -109,6 +109,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Page loads (the homepage included) go network-first: serving "/" from
+  // this cache showed visitors the previous deploy's homepage on their first
+  // visit after every release, until the new worker took over. The cached
+  // copy is only the offline fallback now.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).catch(() =>
+        caches.match(request).then((cached) => cached || caches.match("/"))
+      )
+    );
+    return;
+  }
+
   // Cache-first for shell assets, fall back to network
   event.respondWith(
     caches.match(request).then((cached) => {
