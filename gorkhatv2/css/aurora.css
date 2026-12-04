@@ -207,7 +207,14 @@ html:root body .hero {
   min-height: 640px; height: auto; background: transparent; overflow: hidden;
 }
 html:root body .hero::before, html:root body .hero::after { display: none; }
-html:root body .hero-bg { filter: none; border-radius: 0; inset: 0; }
+html:root body .hero { width: 100%; max-width: none; }
+/* The editorial layer framed the picture as a 45% inset card (a strip on
+   phones); here it fills the whole hero behind the text at every width. */
+html:root body .hero-bg {
+  filter: none; border-radius: 0; inset: 0; width: auto; height: auto;
+  clip-path: none; box-shadow: none; background-size: cover; background-position: center 30%;
+}
+html:root body .hero-content { width: 100%; }
 html:root body .hero-gradient {
   background:
     linear-gradient(90deg, rgba(7, 11, 20, 0.97) 0%, rgba(7, 11, 20, 0.78) 34%, rgba(7, 11, 20, 0) 68%),
@@ -486,4 +493,10 @@ html:root body .feature-dots button.active::before { background: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   html:root body *, html:root body *::before, html:root body *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   html:root body :is(.card, .genre-banner, .btn-play):hover { transform: none; }
+}
+
+/* Tablet: keep "Watch now" at its natural width (the editorial layer
+   stretched it across the row); phones keep their two equal buttons. */
+@media (min-width: 561px) and (max-width: 900px) {
+  html:root body .hero-actions .btn-play { flex: 0 0 auto; }
 }
