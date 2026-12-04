@@ -32,7 +32,7 @@ function updateTitle() {
   if (!titleEl) return;
 
   if (state.category === 'news') {
-    titleEl.textContent = '📰 Gorkha TV News';
+    titleEl.textContent = 'Gorkha TV News';
     if (subEl) {
       // Links out to their real site (khabardarjeeling.in), not just the
       // internal GorkhaTV profile — a genuine cross-promotion credit.

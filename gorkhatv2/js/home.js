@@ -21,7 +21,7 @@ const CATEGORY_LABEL_OVERRIDES = { webseries: 'Web Series', shortfilms: 'Short F
 // categoryUrl(slug) as normal.
 const CATEGORY_LINK_OVERRIDES = { music: '/pages/chart.html' };
 // Duplicated per-file constant, same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#0C716B'; // alpine teal — Gorkha TV's primary viewing accent (css/theme.css)
+const DEFAULT_RED = '#B4A7FF'; // aurora violet — Gorkha TV's parent accent (css/aurora.css)
 
 let heroItems = [];
 let heroIndex = 0;

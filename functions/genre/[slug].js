@@ -7,15 +7,15 @@
 import { stripDefaultSeoTags, breadcrumbJsonLd, breadcrumbHTML } from '../../shared/http.js';
 
 const GENRE_CONFIG = {
-  chimal: { categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#F04455', kind: 'multi_trending_latest', tagline: 'The home of Gorkha entertainment.',
+  chimal: { categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#F5B041', kind: 'multi_trending_latest', tagline: 'The home of Gorkha entertainment.',
     seoTitle: 'CHIMAL — Gorkha Movies, Short Films & Comedy | GorkhaTV',
     seoDescription: 'Watch Gorkha and Nepali movies, short films, web series, comedy and vlogs from Darjeeling, Kalimpong, Kurseong and Sikkim — all in one place on GorkhaTV.',
     image: '/images/menu-banners/chimal.jpg' },
-  music: { category: 'music', label: 'SWARA', color: '#F04455', kind: 'top10_top100', tagline: 'The home for all songs of Gorkha.',
+  music: { category: 'music', label: 'SWARA', color: '#FF6FAE', kind: 'top10_top100', tagline: 'The home for all songs of Gorkha.',
     seoTitle: 'SWARA — Nepali & Gorkha Songs from Darjeeling | GorkhaTV',
     seoDescription: 'Listen to the latest Nepali and Gorkha songs from Darjeeling, Kalimpong and Sikkim — trending tracks and the Top 100 Hills Hits chart, ranked by engagement.',
     image: '/images/menu-banners/swara.jpg' },
-  news: { category: 'news', label: 'KHABAR', color: '#F04455', kind: 'trending_latest', tagline: 'Breaking news and updates from the Darjeeling hills, powered by Khabar Darjeeling.',
+  news: { category: 'news', label: 'KHABAR', color: '#5AA9FF', kind: 'trending_latest', tagline: 'Breaking news and updates from the Darjeeling hills, powered by Khabar Darjeeling.',
     seoTitle: 'KHABAR — Darjeeling News Today & Hills Updates | GorkhaTV',
     seoDescription: 'Latest Darjeeling news and video updates from Kalimpong, Kurseong, Mirik, Siliguri and the hills — bulletins powered by Khabar Darjeeling, on GorkhaTV.',
     image: '/images/menu-banners/khabar.jpg' },

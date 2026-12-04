@@ -1,6 +1,7 @@
 import { apiFetch, escapeHtml, formatCount, watchUrl } from './api.js';
 import { setQueue } from './queue.js';
 import { navigate, registerTeardown } from './router.js';
+import { icon } from './icons.js';
 
 // Per-product feature blocks for the genre pages: the same personality the
 // native apps have. SWARA's waveform hero for the #1 song, CHIMAL's rotating
@@ -54,7 +55,7 @@ export function renderWaveHero(chart) {
         <span class="feature-pill">#1 this week</span>
         <div class="feature-title">${escapeHtml(hero.title)}</div>
         <div class="feature-meta">${escapeHtml([hero.channel_name, hero.view_count ? `${formatCount(hero.view_count)} plays` : null].filter(Boolean).join(' · '))}</div>
-        <div class="feature-actions"><button class="feature-btn" id="feature-play">▶ Play the chart</button></div>
+        <div class="feature-actions"><button class="feature-btn" id="feature-play">${icon('play')} Play the chart</button></div>
       </div>
     </div>`;
   document.getElementById('feature-play').addEventListener('click', (e) => {
@@ -87,7 +88,7 @@ export function renderCinemaHero(items) {
       <span class="feature-pill">${escapeHtml(CATEGORY_LABEL[v.category] || v.category || 'CHIMAL')}</span>
       <div class="feature-title">${escapeHtml(v.title)}</div>
       <div class="feature-meta">${escapeHtml([v.channel_name, v.view_count ? `${formatCount(v.view_count)} views` : null].filter(Boolean).join(' · '))}</div>
-      <div class="feature-actions"><button class="feature-btn">▶ Watch</button></div>`;
+      <div class="feature-actions"><button class="feature-btn">${icon('play')} Watch</button></div>`;
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
   }
 
@@ -120,7 +121,7 @@ export function renderNewsFeature(latest) {
         <div class="feature-title">${escapeHtml(lead.title)}</div>
         <div class="feature-meta">${escapeHtml([lead.channel_name, timeAgo(lead.published_at)].filter(Boolean).join(' · '))}</div>
         <div class="feature-actions">
-          <button class="feature-btn" id="feature-bulletin">▶ Play bulletin</button>
+          <button class="feature-btn" id="feature-bulletin">${icon('play')} Play bulletin</button>
           <button class="feature-btn outline" id="feature-read">Watch this story</button>
         </div>
       </div>

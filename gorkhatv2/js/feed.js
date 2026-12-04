@@ -11,6 +11,7 @@ import { apiFetch, ytThumb, creatorUrl, formatCount, escapeHtml, showToast } fro
 import { initAuthNav, getCurrentUser } from './auth.js';
 import { initCommentsDrawer, openComments } from './commentsDrawer.js';
 import { loadYouTubeApi } from './youtubeApi.js';
+import { icon, icon as iconSvg } from './icons.js';
 
 const feedEl = document.getElementById('feed-wrap');
 
@@ -86,26 +87,26 @@ function renderCard(item, index) {
 
   el.innerHTML = `
     <div class="feed-card-header" data-action="open-creator">
-      <div class="feed-card-avatar" style="display:flex;align-items:center;justify-content:center;font-size:16px;">📺</div>
+      <div class="feed-card-avatar" style="display:flex;align-items:center;justify-content:center;">${icon('user')}</div>
       <div>
         <div class="feed-card-creator">${escapeHtml(item.channel_name || 'Unknown creator')}</div>
-        ${item.location ? `<div class="feed-card-location">📍 ${escapeHtml(item.location)}</div>` : ''}
+        ${item.location ? `<div class="feed-card-location">${icon('pin')} ${escapeHtml(item.location)}</div>` : ''}
       </div>
     </div>
     <div class="feed-media-wrap" data-index="${index}">
       <div class="feed-poster" style="background-image:url('${escapeHtml(poster)}')"></div>
       <div class="feed-player-frame" id="feed-player-${index}"></div>
       <div class="feed-tap-catcher" data-action="tap-catcher" title="Tap to open · double-tap to like"></div>
-      <button class="feed-mute-btn" data-action="mute-toggle" data-mute-icon aria-label="Toggle sound">🔇</button>
+      <button class="feed-mute-btn" data-action="mute-toggle" data-mute-icon aria-label="Toggle sound">${icon('muted')}</button>
     </div>
     <div class="feed-actions-row">
       <button class="feed-action-btn ${isLiked ? 'liked' : ''}" data-action="like">
-        <span data-like-icon>${isLiked ? '❤️' : '🤍'}</span>
+        <span data-like-icon>${icon(isLiked ? 'heartFilled' : 'heart')}</span>
         <span class="feed-action-count" data-like-count>${item.like_count ? formatCount(item.like_count) : ''}</span>
       </button>
-      <button class="feed-action-btn" data-action="comments">💬</button>
-      <button class="feed-action-btn" data-action="share">↗</button>
-      <a class="feed-action-btn feed-save-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(item.youtube_video_id)}" target="_blank" rel="noopener">▶</a>
+      <button class="feed-action-btn" data-action="comments" aria-label="Comments">${icon('comment')}</button>
+      <button class="feed-action-btn" data-action="share" aria-label="Share">${icon('share')}</button>
+      <a class="feed-action-btn feed-save-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(item.youtube_video_id)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${icon('youtube')}</a>
     </div>
     <div class="feed-caption"><span class="creator">${escapeHtml(item.channel_name || '')}</span>${escapeHtml(item.title || '')}</div>
     ${item.location || item.published_at ? `<div class="feed-meta">${[item.location, item.published_at ? new Date(item.published_at).toLocaleDateString() : null].filter(Boolean).join(' · ')}</div>` : ''}
@@ -160,7 +161,7 @@ async function likeWithHeartBurst(item, cardEl, mediaWrap, e) {
 function spawnHeartBurst(mediaWrap, x, y) {
   const el = document.createElement('div');
   el.className = 'feed-heart-burst burst';
-  el.textContent = '❤️';
+  el.innerHTML = icon('heartFilled');
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
   mediaWrap.appendChild(el);
@@ -182,7 +183,7 @@ function toggleMute(cardEl) {
   // tap that used to toggle mute now navigates away instead (see
   // handleTapCatcherTap), so this dedicated button is the only mute control
   // in the Feed and needs to keep showing the current state, not fade out.
-  cardEl.querySelector('[data-mute-icon]').textContent = isMuted ? '🔇' : '🔊';
+  cardEl.querySelector('[data-mute-icon]').innerHTML = icon(isMuted ? 'muted' : 'volume');
 }
 
 async function toggleLike(item, btn) {
@@ -196,7 +197,7 @@ async function toggleLike(item, btn) {
     if (isLiked) {
       await fetch(`/api/favourites/${encodeURIComponent(item.id)}`, { method: 'DELETE', credentials: 'include' });
       favouriteIds.delete(item.id);
-      icon.textContent = '🤍';
+      icon.innerHTML = iconSvg('heart');
       btn.classList.remove('liked');
       showToast('Removed from favourites');
     } else {
@@ -207,7 +208,7 @@ async function toggleLike(item, btn) {
         body: JSON.stringify({ videoId: item.id }),
       });
       favouriteIds.add(item.id);
-      icon.textContent = '❤️';
+      icon.innerHTML = iconSvg('heartFilled');
       btn.classList.add('liked');
       showToast('Added to favourites 🔖');
       postShortsEvent(item, 'liked');

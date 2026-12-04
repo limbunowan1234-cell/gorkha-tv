@@ -4,6 +4,7 @@
 // and POSTs the resulting id_token to /api/auth/google/verify.
 
 import { escapeHtml, showToast } from './api.js';
+import { icon } from './icons.js';
 
 let currentUser = null;
 
@@ -110,8 +111,8 @@ function renderUserNav() {
           <div class="name">${escapeHtml(currentUser.name || '')}</div>
           <div class="email">${escapeHtml(currentUser.email || '')}</div>
         </div>
-        <a href="/pages/my-favourites" class="dropdown-item">🔖 My Favourites</a>
-        <a href="/pages/edit-profile" class="dropdown-item">✏️ Edit Profile</a>
+        <a href="/pages/my-favourites" class="dropdown-item">${icon('bookmark')} My Favourites</a>
+        <a href="/pages/edit-profile" class="dropdown-item">${icon('edit')} Edit Profile</a>
         <hr class="dropdown-divider">
         <button onclick="window.__gtvLogout()" class="dropdown-item danger">Sign out</button>
       </div>

@@ -1,0 +1,489 @@
+/* ==========================================================================
+   GORKHA TV — AURORA GLASS THEME
+   Linked last on every public page (after theme.css), so it sets the final
+   look: a deep night-sky ground, a soft aurora of the four division colours,
+   frosted-glass header and panels, white pill actions, Plus Jakarta Sans.
+
+   Presentation only — no IDs, data-* hooks or behaviour depend on this file.
+   Rules are prefixed `html:root body` so they outrank theme.css's
+   `body[data-editorial-page…]` layer without needing !important.
+
+   Colours (all ≥4.5:1 on the ground, text on accent fills is dark):
+     ground #070B14 · text #F5F7FB · muted #A9B1C2 · parent accent #B4A7FF
+     CHIMAL #F5B041 · KHABAR #5AA9FF · SWARA #FF6FAE · UKAALI #34D6A3
+   Per-division --red is set on <html> by each page's script; theme.css pins
+   --red on <body> with !important, which is released below so it inherits.
+   ========================================================================== */
+
+html:root,
+html:root body,
+html:root body[data-editorial-page] {
+  --aur-bg: #070B14;
+  --aur-surface: #0F1524;
+  --aur-surface-2: #161E30;
+  --aur-glass: rgba(255, 255, 255, 0.06);
+  --aur-glass-strong: rgba(255, 255, 255, 0.11);
+  --aur-line: rgba(255, 255, 255, 0.10);
+  --aur-line-strong: rgba(255, 255, 255, 0.20);
+  --aur-text: #F5F7FB;
+  --aur-muted: #A9B1C2;
+  --aur-faint: #8C95A8;
+  --aur-violet: #B4A7FF;
+  --aur-live: #E11D48;
+  --aur-radius-sm: 10px;
+  --aur-radius: 16px;
+  --aur-radius-lg: 24px;
+
+  /* existing token names, re-pointed */
+  --charcoal: var(--aur-bg);
+  --slate: var(--aur-surface);
+  --slate-2: var(--aur-surface-2);
+  --midnight: #1B2440;
+  --ivory: var(--aur-text);
+  --ivory-2: var(--aur-muted);
+  --ivory-3: var(--aur-faint);
+  --copper: var(--aur-violet);
+  --copper-hover: #C7BDFF;
+  --gold-antique: var(--aur-violet);
+  --hairline: var(--aur-line);
+  --hairline-strong: var(--aur-line-strong);
+  --live-red: var(--aur-live);
+  --dark: var(--aur-bg);
+  --surface: var(--aur-surface);
+  --surface2: var(--aur-surface-2);
+  --border: var(--aur-line);
+  --text: var(--aur-text);
+  --muted: var(--aur-muted);
+  --gold: var(--aur-violet);
+  --bg: var(--aur-bg);
+  --text-2: var(--aur-muted);
+  --brand-accent: var(--red, var(--aur-violet)); /* follows the page's division accent */
+  --brand-deep: #6D5DD3;
+  --brand-tint: rgba(180, 167, 255, 0.12);
+  --live: var(--aur-live);
+  --gtv-night: var(--aur-bg);
+  --gtv-slate: var(--aur-surface);
+  --gtv-snow: var(--aur-text);
+  --gtv-mist: var(--aur-muted);
+  --gtv-red: var(--aur-live);
+  --chimal-accent: #F5B041; --chimal-deep: #F5B041; --chimal-tint: rgba(245, 176, 65, 0.12);
+  --khabar-accent: #5AA9FF; --khabar-deep: #5AA9FF; --khabar-tint: rgba(90, 169, 255, 0.12);
+  --swara-accent: #FF6FAE;  --swara-deep: #FF6FAE;  --swara-tint: rgba(255, 111, 174, 0.12);
+  --ukaali-accent: #34D6A3; --ukaali-deep: #34D6A3; --ukaali-tint: rgba(52, 214, 163, 0.12);
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: var(--font-ui);
+  --font-deva: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+}
+/* Let each page's per-division accent (set on <html>) reach the content. */
+html:root body,
+html:root body[data-editorial-page] { --red: inherit !important; }
+
+/* ── GROUND + AURORA ───────────────────────────────────────────────────── */
+html:root { background: var(--aur-bg); }
+html:root body {
+  background: transparent;
+  color: var(--aur-text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+html:root body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vw 30vw at 8% -6%, rgba(245, 176, 65, 0.10), transparent 70%),
+    radial-gradient(46vw 32vw at 48% -12%, rgba(90, 169, 255, 0.13), transparent 70%),
+    radial-gradient(40vw 30vw at 96% 2%, rgba(255, 111, 174, 0.10), transparent 70%),
+    radial-gradient(50vw 34vw at 60% 110%, rgba(52, 214, 163, 0.07), transparent 70%),
+    var(--aur-bg);
+}
+/* On a division page the aurora leans to that division's colour. */
+html:root[data-brand="chimal"] body::before { background: radial-gradient(60vw 36vw at 20% -10%, rgba(245, 176, 65, 0.16), transparent 70%), radial-gradient(40vw 30vw at 95% 0%, rgba(180, 167, 255, 0.08), transparent 70%), var(--aur-bg); }
+html:root[data-brand="khabar"] body::before { background: radial-gradient(60vw 36vw at 20% -10%, rgba(90, 169, 255, 0.17), transparent 70%), radial-gradient(40vw 30vw at 95% 0%, rgba(180, 167, 255, 0.08), transparent 70%), var(--aur-bg); }
+html:root[data-brand="swara"] body::before { background: radial-gradient(60vw 36vw at 20% -10%, rgba(255, 111, 174, 0.16), transparent 70%), radial-gradient(40vw 30vw at 95% 0%, rgba(180, 167, 255, 0.08), transparent 70%), var(--aur-bg); }
+html:root[data-brand="ukaali"] body::before { background: radial-gradient(60vw 36vw at 20% -10%, rgba(52, 214, 163, 0.15), transparent 70%), radial-gradient(40vw 30vw at 95% 0%, rgba(180, 167, 255, 0.08), transparent 70%), var(--aur-bg); }
+
+/* ── TYPE ──────────────────────────────────────────────────────────────── */
+html:root body :is(h1, h2, h3, .display, .hero-title, .row-title, .watch-title, .chart-title, .coll-title,
+  .creator-name, .legal-title, .browse-title, .submit-title, .fav-title, .creator-banner-title, .feature-title,
+  .keyart-title, .genre-hero-label, .search-section-title, .chart-artists-title, .benefits-heading h2) {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; font-style: normal;
+}
+/* One family everywhere. Older rules and inline styles still name Mukta,
+   Fraunces or Anek in many places; Plus Jakarta Sans (with Noto Sans
+   Devanagari filling in Nepali glyphs) replaces all of them. */
+html:root body, html:root body *:not(svg):not(svg *) { font-family: var(--font-ui) !important; }
+html:root body :is(input, button, select, textarea) { font-family: var(--font-ui); }
+html:root body :lang(ne) { font-family: var(--font-deva); line-height: 1.7; }
+html:root body ::selection { background: rgba(180, 167, 255, 0.4); color: #fff; }
+html:root body :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--aur-violet); outline-offset: 3px; border-radius: 8px; }
+html:root body .gtv-icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex-shrink: 0; }
+
+/* Nothing under 12px (was 10–11px on every card badge and view count). */
+html:root body :is(.card-cat-badge, .card-like-count, .section-kicker, .hero-tag, .lang-badge, .badge, .genre-banner-name, .news-tag, .keyart-khabar-tag) { font-size: 12px; }
+
+/* ── HEADER (frosted glass) ────────────────────────────────────────────── */
+html:root body nav.site-nav {
+  height: 72px;
+  background: rgba(7, 11, 20, 0.62);
+  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--aur-line);
+  box-shadow: none;
+}
+/* Shown on every page (theme.css hid it everywhere but the homepage). */
+html:root body .site-nav .site-logo-word { display: inline; }
+html:root body .site-logo-word { font: 800 21px/1 var(--font-display); letter-spacing: -0.03em; color: var(--aur-text); }
+html:root body .site-nav .nav-links a {
+  height: 44px; padding: 0 16px; border-radius: 999px;
+  font: 600 14px/1 var(--font-ui); letter-spacing: 0.04em;
+  color: #D5DAE5; background: transparent; box-shadow: none;
+}
+html:root body .site-nav .nav-links a:hover { background: var(--aur-glass); color: var(--aur-text); }
+html:root body .site-nav .nav-links a.nav-plain { letter-spacing: 0; font-weight: 500; color: var(--aur-muted); }
+html:root body .nav-div::before { width: 7px; height: 7px; }
+html:root body .nav-div[data-div="chimal"] { --div-color: #F5B041; }
+html:root body .nav-div[data-div="khabar"] { --div-color: #5AA9FF; }
+html:root body .nav-div[data-div="swara"]  { --div-color: #FF6FAE; }
+html:root body .nav-div[data-div="ukaali"] { --div-color: #34D6A3; }
+html:root[data-brand="chimal"] body .nav-div[data-div="chimal"],
+html:root[data-brand="khabar"] body .nav-div[data-div="khabar"],
+html:root[data-brand="swara"] body .nav-div[data-div="swara"],
+html:root[data-brand="ukaali"] body .nav-div[data-div="ukaali"],
+html:root body .site-nav .nav-links a.active {
+  background: var(--aur-glass-strong); color: var(--aur-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--div-color, var(--aur-violet)) 55%, transparent);
+}
+html:root body .site-search {
+  height: 44px; border-radius: 999px; background: var(--aur-glass); border: 1px solid var(--aur-line);
+}
+html:root body .site-search:focus-within { border-color: var(--aur-line-strong); background: var(--aur-glass-strong); }
+html:root body .site-search input { color: var(--aur-text); font: 400 15px var(--font-ui); }
+html:root body .site-search input::placeholder { color: var(--aur-muted); }
+html:root body .site-search svg, html:root body .site-search-icon svg { stroke: var(--aur-text); }
+html:root body .site-search-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--aur-glass); }
+html:root body .site-nav .nav-creator-link { font: 500 15px/1 var(--font-ui); color: #D5DAE5; }
+html:root body .site-nav .nav-creator-link:hover { color: var(--aur-text); }
+html:root body .btn-signin { background: var(--aur-text); color: var(--aur-bg); border-radius: 999px; min-height: 44px; padding: 0 20px; font-weight: 700; }
+html:root body .user-avatar { border-radius: 50%; border: 1px solid var(--aur-line-strong); }
+html:root body .user-dropdown {
+  border-radius: var(--aur-radius); background: rgba(15, 21, 36, 0.96); border: 1px solid var(--aur-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+html:root body .dropdown-item { gap: 10px; min-height: 44px; }
+html:root body .dropdown-item:hover { background: var(--aur-glass); }
+html:root body nav.breadcrumb, html:root body .breadcrumb { font-size: 13px; color: var(--aur-faint); background: none; }
+html:root body .breadcrumb a { color: var(--aur-muted); }
+html:root body .breadcrumb span[aria-current] { color: var(--aur-text); }
+
+/* ── BUTTONS ───────────────────────────────────────────────────────────── */
+html:root body :is(.btn-play, .genre-cta-btn, .feature-btn:not(.outline)) {
+  background: var(--aur-text); color: var(--aur-bg); border: 0; border-radius: 999px;
+  min-height: 48px; padding: 0 26px; font: 700 15px/1 var(--font-ui);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.2s, background 0.2s;
+}
+html:root body :is(.btn-play, .genre-cta-btn, .feature-btn:not(.outline)):hover { background: #FFFFFF; transform: translateY(-1px); }
+html:root body .btn-play svg { fill: var(--aur-bg); }
+html:root body :is(.btn-more, .feature-btn.outline, .btn-yt, .modal-fav-btn, .autoplay-toggle-btn, .hero-control-btn, .creator-yt-link, .claim-btn) {
+  background: var(--aur-glass-strong); color: var(--aur-text); border: 1px solid var(--aur-line);
+  border-radius: 999px; min-height: 44px; padding: 0 20px; font: 600 15px/1 var(--font-ui);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: none;
+}
+html:root body :is(.btn-more, .feature-btn.outline, .btn-yt, .modal-fav-btn, .autoplay-toggle-btn, .hero-control-btn, .creator-yt-link, .claim-btn):hover { background: rgba(255, 255, 255, 0.18); }
+html:root body .btn-more svg { stroke: currentColor; }
+/* Accent fills (follow, creator CTA, comment submit): dark text — white fails on these light accents. */
+html:root body :is(.follow-btn, .creator-btn, .comment-submit-btn) {
+  background: var(--red, var(--aur-violet)); color: var(--aur-bg); border: 0; border-radius: 999px;
+  min-height: 44px; padding: 0 22px; font-weight: 700;
+}
+html:root body .autoplay-toggle-btn.active { box-shadow: inset 0 0 0 1px var(--red, var(--aur-violet)); }
+html:root body .modal-fav-btn.saved { background: rgba(180, 167, 255, 0.18); }
+
+/* ── HOME HERO ─────────────────────────────────────────────────────────── */
+html:root body .hero {
+  margin: 0; border-radius: 0; border: 0; box-shadow: none;
+  min-height: 640px; height: auto; background: transparent; overflow: hidden;
+}
+html:root body .hero::before, html:root body .hero::after { display: none; }
+html:root body .hero-bg { filter: none; border-radius: 0; inset: 0; }
+html:root body .hero-gradient {
+  background:
+    linear-gradient(90deg, rgba(7, 11, 20, 0.97) 0%, rgba(7, 11, 20, 0.78) 34%, rgba(7, 11, 20, 0) 68%),
+    linear-gradient(0deg, var(--aur-bg) 0%, rgba(7, 11, 20, 0) 40%);
+}
+html:root body .hero-content { padding: 140px 64px 88px; max-width: 760px; }
+html:root body .hero-tag {
+  background: var(--aur-glass-strong); color: var(--aur-text); border: 1px solid var(--aur-line);
+  border-radius: 999px; padding: 6px 12px; letter-spacing: 0.02em; font-weight: 700; text-transform: none;
+}
+html:root body .hero-title {
+  font-size: clamp(34px, 4.6vw, 64px); line-height: 1.03; letter-spacing: -0.035em; text-shadow: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+html:root body .hero-meta { color: #D5DAE5; font-size: 15px; }
+html:root body .hero-meta .dot { background: var(--aur-muted); }
+html:root body .hero-meta .lang-badge { border: 1px solid var(--aur-line-strong); border-radius: 999px; padding: 3px 10px; color: var(--aur-muted); }
+html:root body .hero-desc { color: var(--aur-muted); font-size: 16px; max-width: 560px; }
+html:root body .hero-controls {
+  background: rgba(7, 11, 20, 0.55); border: 1px solid var(--aur-line); border-radius: 999px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+html:root body .hero-controls .hero-control-btn { width: 44px; height: 44px; min-height: 44px; min-width: 44px; padding: 0; gap: 0; }
+html:root body .hero-controls .hero-control-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* Dots: 24px tap area (was 7px), visual bar drawn inside. */
+html:root body .hero-dot {
+  position: relative; width: 24px; height: 24px; padding: 0; margin: 0; border: 0;
+  background: transparent; cursor: pointer;
+}
+html:root body .hero-dot::before {
+  content: ''; position: absolute; left: 4px; right: 4px; top: 10.5px; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35); transition: background 0.2s;
+}
+html:root body .hero-dots .hero-dot.active { width: 40px; background: transparent; }
+html:root body .hero-dot.active::before { background: var(--aur-text); }
+
+/* ── HOME: FOUR DIVISIONS ──────────────────────────────────────────────── */
+html:root body .genre-banners { gap: 20px; padding-top: 32px; }
+html:root body .genre-banner {
+  border-radius: var(--aur-radius-lg); overflow: hidden; background: var(--aur-glass);
+  border: 1px solid var(--aur-line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; aspect-ratio: auto; height: auto;
+}
+/* The banner art carries its own wordmark at the top: show it whole, never cropped. */
+html:root body .genre-banner picture { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; }
+html:root body .genre-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+html:root body .genre-banner-caption { padding: 16px 18px 18px; border: 0; background: none; }
+html:root body .genre-banner-name { color: var(--div-color, var(--aur-violet)); font-weight: 800; letter-spacing: 0.06em; }
+html:root body .genre-banner-tagline { font: 600 15px/1.35 var(--font-ui); color: #D5DAE5; }
+html:root body .genre-banner:hover { transform: translateY(-4px); border-color: var(--aur-line-strong); }
+
+/* ── CHIPS ─────────────────────────────────────────────────────────────── */
+html:root body .cat-pill {
+  min-height: 44px; height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--aur-glass); border: 1px solid var(--aur-line); color: #D5DAE5;
+  font: 600 14px/1 var(--font-ui);
+}
+html:root body .cat-pill:hover { background: var(--aur-glass-strong); color: var(--aur-text); }
+html:root body .cat-pill.active { background: var(--aur-text); border-color: var(--aur-text); color: var(--aur-bg); }
+html:root body .section-kicker { color: var(--aur-violet); letter-spacing: 0.12em; font-weight: 700; }
+
+/* ── ROWS + CARDS ──────────────────────────────────────────────────────── */
+html:root body .row-title { font-size: 26px; color: var(--aur-text); }
+html:root body .row-title::before { display: none; }
+html:root body .see-all {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: var(--aur-glass); color: var(--aur-text); font: 600 14px/1 var(--font-ui); text-transform: none; letter-spacing: 0;
+}
+html:root body .see-all:hover { background: var(--aur-glass-strong); color: var(--aur-text); }
+html:root body .card { background: transparent; border-radius: var(--aur-radius); box-shadow: none; }
+html:root body .card-thumb { border-radius: var(--aur-radius); background: var(--aur-surface-2); }
+html:root body .card:hover { transform: translateY(-4px); }
+html:root body .card-play-overlay { background: rgba(7, 11, 20, 0.35); }
+html:root body .play-circle { background: var(--aur-text); }
+html:root body .play-circle svg { fill: var(--aur-bg); }
+html:root body .card-cat-badge {
+  background: rgba(7, 11, 20, 0.72); color: var(--aur-text); border-radius: 999px; padding: 4px 10px;
+  letter-spacing: 0.02em; text-transform: none; font-weight: 700;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+html:root body .card-like-count { background: rgba(7, 11, 20, 0.72); border-radius: 999px; padding: 4px 9px; font-weight: 600; }
+html:root body .card-title { font: 600 15px/1.4 var(--font-ui); color: var(--aur-text); }
+html:root body .card-sub { font-size: 13px; color: var(--aur-muted); }
+html:root body .card-progress-fill { background: var(--aur-violet); }
+html:root body .num-big { font-family: var(--font-display); font-style: normal; font-weight: 800; }
+
+/* ── HOME: CREATOR + BENEFITS ──────────────────────────────────────────── */
+html:root body :is(.creator-banner, .benefit-card, .discovery-tools) {
+  background: var(--aur-glass); border: 1px solid var(--aur-line); border-radius: var(--aur-radius-lg); box-shadow: none;
+}
+html:root body .benefit-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--aur-glass-strong); display: flex; align-items: center; justify-content: center; color: var(--aur-violet); font-size: 24px; }
+html:root body .benefit-icon .gtv-icon { width: 24px; height: 24px; }
+
+/* ── DIVISION (GENRE) PAGES ────────────────────────────────────────────── */
+html:root body .genre-subnav {
+  background: rgba(7, 11, 20, 0.62); border-bottom: 1px solid var(--aur-line);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); top: 72px;
+}
+html:root body .genre-subnav a { min-height: 44px; font: 600 14px/1 var(--font-ui); color: var(--aur-muted); }
+html:root body .genre-subnav a.active, html:root body .genre-subnav a:hover { color: var(--aur-text); border-color: var(--red); }
+html:root body .feature-hero { border-radius: var(--aur-radius-lg); border: 1px solid var(--aur-line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+html:root body .feature-pill { background: var(--red); color: var(--aur-bg); border-radius: 999px; font-weight: 800; }
+html:root body .feature-pill.breaking, html:root body :is(.news-tag, .keyart-khabar-tag) { background: var(--aur-live); color: #FFFFFF; border-radius: 999px; }
+html:root body .feature-title { letter-spacing: -0.03em; }
+html:root body .artist-row { border-radius: var(--aur-radius); }
+html:root body .artist-row:hover { background: var(--aur-glass); }
+html:root body .artist-rank { font-family: var(--font-display); font-style: normal; font-weight: 800; color: var(--red); }
+
+/* ── WATCH PAGE ────────────────────────────────────────────────────────── */
+html:root body .watch-player-wrap {
+  border-radius: var(--aur-radius-lg); overflow: hidden; border: 1px solid var(--aur-line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+html:root body .watch-player { border-radius: 0; }
+html:root body .watch-eyebrow-pill { background: var(--aur-glass); color: var(--red); border: 1px solid var(--aur-line); border-radius: 999px; }
+html:root body .watch-title { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+html:root body .watch-meta { color: var(--aur-muted); }
+html:root body .watch-channel { border-color: var(--aur-line); }
+html:root body .watch-actions { gap: 10px; flex-wrap: wrap; }
+html:root body .watch-desc { color: #C9CFDB; }
+html:root body .watch-desc-toggle { color: var(--aur-text); font-weight: 600; }
+html:root body :is(.watch-about, #watch-comments, .related-list) { border-color: var(--aur-line); }
+html:root body .watch-about { background: var(--aur-glass); border: 1px solid var(--aur-line); border-radius: var(--aur-radius); }
+html:root body .watch-side-title { font: 800 20px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--aur-text); }
+html:root body .related-item { border-radius: var(--aur-radius); padding: 8px; }
+html:root body .related-item:hover { background: var(--aur-glass); }
+html:root body .related-thumb { border-radius: 12px; overflow: hidden; }
+html:root body .related-item .related-title { font: 600 14px/1.35 var(--font-ui); color: var(--aur-text); }
+html:root body .related-item .related-sub { font: 400 12px/1.3 var(--font-ui); color: var(--aur-muted); margin-top: 4px; }
+html:root body .autoplay-card {
+  background: rgba(7, 11, 20, 0.78); border: 1px solid var(--aur-line-strong); border-radius: 18px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+html:root body .autoplay-cancel-btn { min-width: 44px; min-height: 44px; border-radius: 999px; }
+
+/* ── SWARA PLAYER BAR ──────────────────────────────────────────────────── */
+/* Fixed to the bottom: kept near-opaque rather than blurred (fixed +
+   backdrop-filter can fail to paint on iOS Safari — see style.css). Height
+   is unchanged: 64px is shared with body padding in style.css. */
+html:root body .player-bar { background: rgba(12, 17, 30, 0.97); border-top: 1px solid var(--aur-line); }
+html:root body .player-bar-thumb { border-radius: 10px; overflow: hidden; }
+html:root body .player-bar-title { font: 700 15px/1.25 var(--font-ui); color: var(--aur-text); }
+html:root body .player-bar-artist { color: var(--aur-muted); }
+html:root body .player-bar-playpause {
+  width: 44px; height: 44px; min-width: 44px; border-radius: 50%; border: 0;
+  background: var(--aur-text); color: var(--aur-bg); display: inline-flex; align-items: center; justify-content: center;
+}
+html:root body .player-bar-playpause .gtv-icon { width: 20px; height: 20px; }
+html:root body .player-bar-progress { background: var(--aur-line); }
+html:root body .player-bar-progress-fill { background: linear-gradient(90deg, #FF6FAE, var(--aur-text)); }
+html:root body .player-bar-yt { border-radius: 12px; overflow: hidden; }
+
+/* ── UKAALI SHORTS + FEED PLAYERS ──────────────────────────────────────── */
+html:root body .shorts-action-btn, html:root body .feed-action-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html:root body .feed-action-btn { width: auto; min-width: 44px; height: 44px; padding: 0 12px; gap: 6px; border-radius: 999px; background: var(--aur-glass); }
+html:root body :is(.shorts-action-btn, .feed-action-btn) .gtv-icon { width: 24px; height: 24px; }
+html:root body :is(.shorts-action-btn, .feed-action-btn).liked { color: #FF6FAE; }
+html:root body .shorts-action-label { font: 600 12px/1.2 var(--font-ui); color: #FFFFFF; }
+html:root body :is(.shorts-mute-flash, .feed-mute-btn) {
+  display: flex; align-items: center; justify-content: center; color: #FFFFFF;
+  background: rgba(7, 11, 20, 0.55); border-radius: 50%;
+}
+html:root body .shorts-mute-flash .gtv-icon { width: 30px; height: 30px; }
+html:root body .feed-mute-btn { width: 44px; height: 44px; border: 0; }
+html:root body .feed-mute-btn .gtv-icon { width: 20px; height: 20px; }
+html:root body :is(.shorts-heart-burst, .feed-heart-burst) { color: #FF6FAE; }
+html:root body :is(.shorts-heart-burst, .feed-heart-burst) .gtv-icon { width: 1em; height: 1em; }
+html:root body .shorts-info-card { border-radius: var(--aur-radius); }
+html:root body .shorts-creator { font: 700 15px/1.2 var(--font-ui); }
+html:root body .shorts-title { font: 500 15px/1.45 var(--font-ui); }
+html:root body .shorts-chips a, html:root body .shorts-chips button { min-height: 36px; border-radius: 999px; }
+html:root body .shorts-comments-sheet { background: rgba(15, 21, 36, 0.98); border-top: 1px solid var(--aur-line); border-radius: 24px 24px 0 0; }
+html:root body .feed-card { background: var(--aur-glass); border: 1px solid var(--aur-line); border-radius: var(--aur-radius-lg); }
+html:root body .feed-card-avatar { color: var(--aur-muted); background: var(--aur-glass-strong); }
+html:root body .feed-card-location { color: var(--aur-muted); display: inline-flex; align-items: center; gap: 4px; }
+
+/* ── COLLECTION / CHART / CREATOR / SEARCH ─────────────────────────────── */
+html:root body :is(.coll-row, .chart-row):hover { background: var(--aur-glass); }
+html:root body :is(.coll-card, .coll-links a) { background: var(--aur-glass); border: 1px solid var(--aur-line); border-radius: var(--aur-radius); }
+html:root body :is(.coll-badge, .chart-beats-badge) { color: var(--red); border-color: currentColor; border-radius: 999px; }
+html:root body .creator-hero { border-color: var(--aur-line); }
+html:root body :is(.search-bar, .search-page-input) { border-radius: 999px; background: var(--aur-glass); border-color: var(--aur-line); }
+html:root body .empty { color: var(--aur-muted); }
+
+/* ── FOOTER ────────────────────────────────────────────────────────────── */
+html:root body footer.site-footer { background: rgba(7, 11, 20, 0.6); border-top: 1px solid var(--aur-line); }
+html:root body .site-footer .footer-word { font: 800 24px/1 var(--font-display); letter-spacing: -0.03em; color: var(--aur-text); }
+html:root body .site-footer h4 { font: 700 12px/1 var(--font-ui); letter-spacing: 0.14em; color: var(--aur-muted); }
+html:root body .site-footer a { color: #D5DAE5; font-size: 15px; }
+html:root body .site-footer a:hover { color: var(--aur-text); }
+html:root body .site-footer .footer-bottom { color: var(--aur-faint); border-color: var(--aur-line); }
+
+/* ── MOBILE BOTTOM TAB BAR ─────────────────────────────────────────────── */
+/* Fixed: near-opaque, no backdrop-filter (iOS Safari paint bug, see style.css). */
+html:root body .mobile-nav { background: rgba(10, 14, 24, 0.97); border-top: 1px solid var(--aur-line); }
+html:root body .mobile-nav-item { color: var(--aur-muted); font: 600 12px/1 var(--font-ui); text-transform: none; letter-spacing: 0; }
+html:root body .mobile-nav-item svg { stroke: var(--aur-muted); }
+html:root body .mobile-nav-item.active { color: var(--aur-text); }
+html:root body .mobile-nav-item.active svg { stroke: var(--aur-violet); }
+
+/* ── BADGES ────────────────────────────────────────────────────────────── */
+html:root body :is(.badge--live, .badge--breaking) { background: var(--aur-live); color: #FFFFFF; }
+html:root body .badge { border-radius: 999px; }
+
+/* ── DIVISION PERSONALISATION ──────────────────────────────────────────── */
+/* Each division page (CHIMAL / KHABAR / SWARA / UKAALI, and watch pages of
+   that division) wears the colour of its homepage banner. --red is the
+   division accent the page's own script sets on <html>; every accent here is
+   light, so text on an accent fill is the dark ground colour (7.6–10.6:1). */
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body :is(.btn-play, .genre-cta-btn, .feature-btn:not(.outline)) {
+  background: var(--red); color: var(--aur-bg);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--red) 30%, transparent);
+}
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body :is(.btn-play, .genre-cta-btn, .feature-btn:not(.outline)):hover { background: color-mix(in srgb, var(--red) 85%, #fff); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .row-title::before {
+  content: ''; display: block; width: 4px; height: 0.9em; margin-right: 12px; border-radius: 2px; background: var(--red);
+}
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .row-title { display: flex; align-items: center; }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body :is(.card-cat-badge, .section-kicker, .watch-eyebrow-pill, .chart-row-artist, .artist-rank) { color: var(--red); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .card-cat-badge { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 45%, transparent); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .genre-subnav a.active { color: var(--aur-text); border-color: var(--red); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .feature-hero { border-color: color-mix(in srgb, var(--red) 35%, transparent); box-shadow: 0 24px 70px color-mix(in srgb, var(--red) 14%, rgba(0, 0, 0, 0.45)); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .watch-player-wrap { border-color: color-mix(in srgb, var(--red) 35%, transparent); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body :is(.card-progress-fill, .player-bar-progress-fill) { background: var(--red); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body :is(.cat-pill.active, .shorts-chips .active) { background: var(--red); border-color: var(--red); color: var(--aur-bg); }
+html:root:is([data-brand="chimal"], [data-brand="khabar"], [data-brand="swara"], [data-brand="ukaali"]) body .mobile-nav-item.active svg { stroke: var(--red); }
+/* UKAALI (feed + Shorts) set data-brand statically; its scripts don't set --red. */
+html:root[data-brand="ukaali"] { --red: #34D6A3; }
+html:root[data-brand="ukaali"] body :is(.shorts-action-btn, .feed-action-btn).liked { color: #FF6FAE; }
+
+/* ── MINIMUM SIZES (12px text, 24px+ tap targets) ─────────────────────── */
+html:root body nav.site-nav a.nav-creator-link { padding: 14px 0 !important; }
+html:root body :is(.watch-eyebrow-pill, .related-sub, .feed-card-location, .feed-meta, .search-kicker) { font-size: 12px; }
+html:root body .shorts-meta span { font-size: 12px; }
+html:root body .feed-card :is(.feed-card-location, .feed-meta) { font-size: 13px; }
+html:root body :is(.feature-hero, .genre-feature) .feature-pill { font-size: 12px; }
+html:root body :is(.shorts-action-label, .feed-action-count, .player-bar-artist, .artist-stats, .mobile-nav-item) { font-size: 12px; }
+html:root body .site-footer a { display: inline-block; padding: 4px 0; }
+html:root body .site-search input { height: 100%; }
+html:root body .site-nav .nav-creator-link { padding: 14px 0; }
+html:root body .breadcrumb a { display: inline-block; padding: 4px 2px; }
+html:root body .watch-desc-toggle { min-height: 44px; padding: 0 4px; }
+html:root body .feature-dots button {
+  position: relative; width: 24px; height: 24px; padding: 0; background: transparent; border-radius: 0;
+}
+html:root body .feature-dots button::before {
+  content: ''; position: absolute; left: 4px; right: 4px; top: 10.5px; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+html:root body .feature-dots button.active { width: 36px; }
+html:root body .feature-dots button.active::before { background: var(--red); }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  html:root body nav.site-nav { height: auto; }
+  html:root body .site-nav .nav-links { gap: 6px; }
+  html:root body .site-nav .nav-links a { height: 38px; padding: 0 10px; gap: 6px; font-size: 13px; letter-spacing: 0.01em; background: var(--aur-glass); }
+  html:root body :is(.btn-play, .btn-more) { white-space: nowrap; padding: 0 20px; }
+  html:root body .genre-subnav { top: 0; }
+  html:root body .hero { min-height: 560px; margin: 0; border-radius: 0; }
+  html:root body .hero-content { padding: 180px 20px 72px; }
+  html:root body .hero-gradient { background: linear-gradient(0deg, var(--aur-bg) 0%, rgba(7, 11, 20, 0.82) 42%, rgba(7, 11, 20, 0) 80%); }
+  html:root body .hero-title { font-size: 32px; }
+  html:root body .row-title { font-size: 22px; }
+  html:root body .genre-banners { gap: 14px; }
+}
+@media (max-width: 380px) {
+  html:root body .site-nav .nav-links { gap: 4px; }
+  html:root body .site-nav .nav-links a { padding: 0 8px; gap: 5px; font-size: 12px; letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body *, html:root body *::before, html:root body *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  html:root body :is(.card, .genre-banner, .btn-play):hover { transform: none; }
+}
