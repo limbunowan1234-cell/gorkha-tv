@@ -5,17 +5,18 @@ import { initComments } from './comments.js';
 import { syncQueuePosition, upcomingQueueItems } from './queue.js';
 import { registerTeardown, navigate } from './router.js';
 import { playTrack, dockInto, undockToMini, setOnEndedHandler } from './playerBar.js';
+import { icon } from './icons.js';
 
 // Product accent colors — same values as js/genres.js / functions/genre/
 // [slug].js's GENRE_CONFIG, duplicated here per this codebase's existing
 // convention of small constants living per-file rather than a shared
 // import for a handful of color values.
-const BEATS_COLOR = '#F04455';
-const CHIMAL_COLOR = '#F04455';
-const KHABAR_COLOR = '#F04455';
+const BEATS_COLOR = '#FF6FAE';
+const CHIMAL_COLOR = '#F5B041';
+const KHABAR_COLOR = '#5AA9FF';
 // Sitewide default --red (css/style.css's :root) — duplicated here per this
 // codebase's small-per-file-constant convention, same as the above.
-const DEFAULT_RED = '#F04455';
+const DEFAULT_RED = '#B4A7FF';
 
 // Every CHIMAL-absorbed category (see js/genres.js's GENRES[0].categories)
 // maps to the 'chimal' brand; everything else falls through to its own
@@ -343,7 +344,7 @@ function initAutoplayToggle() {
   if (!btn) return;
   const render = () => {
     const on = isAutoplayOn();
-    btn.textContent = on ? '▶️ Autoplay: On' : '▶️ Autoplay: Off';
+    btn.textContent = on ? 'Autoplay: On' : 'Autoplay: Off';
     btn.classList.toggle('active', on);
   };
   render();
@@ -504,7 +505,7 @@ async function initFavouriteButton(v) {
 }
 
 function setFavouriteButtonState(btn, isFavourited) {
-  btn.textContent = isFavourited ? '🔖 Saved' : '+ My List';
+  btn.innerHTML = isFavourited ? `${icon('check')} Saved` : `${icon('plus')} My List`;
   btn.classList.toggle('saved', isFavourited);
 }
 

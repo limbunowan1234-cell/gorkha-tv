@@ -1,5 +1,6 @@
 import { apiFetch, escapeHtml, videoCardHTML, showToast, formatCount, tierBadgeHTML } from './api.js';
 import { initAuthNav, getCurrentUser } from './auth.js';
+import { icon } from './icons.js';
 
 let currentChannel = null;
 // Sitewide default --red (css/style.css's :root) — a creator page has no
@@ -7,7 +8,7 @@ let currentChannel = null;
 // js/router.js) may have left --red overridden on <html>, which the
 // #page-content swap never resets by itself. Duplicated per-file constant,
 // same convention as BEATS_COLOR elsewhere.
-const DEFAULT_RED = '#F04455';
+const DEFAULT_RED = '#B4A7FF'; // aurora violet — Gorkha TV's parent accent (css/aurora.css)
 
 // This script only ever loads on a page functions/[slug].js served — the
 // site's root-level channel profile route — so the first (only) path
@@ -73,7 +74,7 @@ function renderCreator(c, videos) {
       ${c.description ? `<p class="creator-desc">${escapeHtml(c.description)}</p>` : ''}
       <div class="creator-actions">
         <button class="follow-btn" id="follow-btn"></button>
-        ${c.channel_url ? `<a class="creator-yt-link" href="${escapeHtml(c.channel_url)}" target="_blank" rel="noopener">▶ Visit Channel on YouTube</a>` : ''}
+        ${c.channel_url ? `<a class="creator-yt-link" href="${escapeHtml(c.channel_url)}" target="_blank" rel="noopener">${icon('youtube')} Visit Channel on YouTube</a>` : ''}
       </div>
       <div class="claim-box" id="claim-box"></div>
     </div>`;
@@ -150,7 +151,7 @@ function renderClaimBox(c) {
   if (!box || c.claimed) return; // already has an owner — nothing to show
 
   box.innerHTML = `
-    <button class="claim-btn" id="claim-toggle-btn">🎬 Is this your channel? Claim it</button>
+    <button class="claim-btn" id="claim-toggle-btn">Is this your channel? Claim it</button>
     <div class="claim-form" id="claim-form" style="display:none;">
       <textarea id="claim-message" rows="2" maxlength="1000" placeholder="Optional: how can we verify this is you? (e.g. a link, contact info)"></textarea>
       <button class="claim-btn" id="claim-submit-btn">Submit Claim</button>

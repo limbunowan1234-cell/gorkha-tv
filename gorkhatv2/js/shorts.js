@@ -2,6 +2,7 @@ import { apiFetch, ytThumb, creatorUrl, escapeHtml, showToast } from './api.js';
 import { initAuthNav, getCurrentUser } from './auth.js';
 import { initCommentsDrawer, openComments } from './commentsDrawer.js';
 import { loadYouTubeApi } from './youtubeApi.js';
+import { icon } from './icons.js';
 
 const feedEl = document.getElementById('shorts-feed');
 
@@ -155,13 +156,13 @@ function renderSlide(item, index) {
     <div class="shorts-poster" style="background-image:url('${escapeHtml(poster)}')"></div>
     <div class="shorts-player-frame" id="yt-player-${index}"></div>
     <div class="shorts-tap-catcher" data-action="tap-catcher"></div>
-    <div class="shorts-mute-flash" data-mute-flash>🔇</div>
+    <div class="shorts-mute-flash" data-mute-flash>${icon('muted')}</div>
     <div class="shorts-scrim"></div>
     <svg class="shorts-ukaali-mark" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(5.57 -5.71)"><path d="M18 86 L54 86 A11 11 0 0 0 54 64 L36 64 A11 11 0 0 1 36 42 L50 42 L60 34" fill="none" stroke="#5FC79B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M47.0 23.5 L78.9 18.5 L67.0 48.5 Z" fill="#5FC79B" stroke="#5FC79B" stroke-width="7" stroke-linejoin="round"/></g></svg>
     <div class="shorts-info">
       <div class="shorts-info-card">
         <div class="shorts-creator" data-action="open-creator">
-          <span>📺 ${escapeHtml(item.channel_name || 'Unknown creator')}</span>
+          <span>${escapeHtml(item.channel_name || 'Unknown creator')}</span>
         </div>
         <div class="shorts-title">${escapeHtml(item.title || '')}</div>
         ${item.location ? `<div class="shorts-meta"><span>${escapeHtml(item.location)}</span></div>` : ''}
@@ -169,19 +170,19 @@ function renderSlide(item, index) {
     </div>
     <div class="shorts-actions">
       <div>
-        <button class="shorts-action-btn ${isLiked ? 'liked' : ''}" data-action="like">${isLiked ? '❤️' : '🤍'}</button>
+        <button class="shorts-action-btn ${isLiked ? 'liked' : ''}" data-action="like" aria-label="Save">${icon(isLiked ? 'heartFilled' : 'heart')}</button>
         <div class="shorts-action-label">Save</div>
       </div>
       <div>
-        <button class="shorts-action-btn" data-action="comments">💬</button>
+        <button class="shorts-action-btn" data-action="comments" aria-label="Comments">${icon('comment')}</button>
         <div class="shorts-action-label">Comments</div>
       </div>
       <div>
-        <button class="shorts-action-btn" data-action="share">↗</button>
+        <button class="shorts-action-btn" data-action="share" aria-label="Share">${icon('share')}</button>
         <div class="shorts-action-label">Share</div>
       </div>
       <div>
-        <a class="shorts-action-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(item.youtube_video_id)}" target="_blank" rel="noopener" style="text-decoration:none;">▶</a>
+        <a class="shorts-action-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(item.youtube_video_id)}" target="_blank" rel="noopener" style="text-decoration:none;" aria-label="Watch on YouTube">${icon('youtube')}</a>
         <div class="shorts-action-label">YouTube</div>
       </div>
     </div>
@@ -238,7 +239,7 @@ async function likeWithHeartBurst(item, slideEl, e) {
 function spawnHeartBurst(slideEl, x, y) {
   const el = document.createElement('div');
   el.className = 'shorts-heart-burst burst';
-  el.textContent = '❤️';
+  el.innerHTML = icon('heartFilled');
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
   slideEl.appendChild(el);
@@ -258,7 +259,7 @@ function toggleMute(slideEl) {
   }
 
   const flash = slideEl.querySelector('[data-mute-flash]');
-  flash.textContent = isMuted ? '🔇' : '🔊';
+  flash.innerHTML = icon(isMuted ? 'muted' : 'volume');
   flash.classList.add('show');
   clearTimeout(flash._timer);
   flash._timer = setTimeout(() => flash.classList.remove('show'), 500);
@@ -274,7 +275,7 @@ async function toggleLike(item, btn) {
     if (isLiked) {
       await fetch(`/api/favourites/${encodeURIComponent(item.id)}`, { method: 'DELETE', credentials: 'include' });
       favouriteIds.delete(item.id);
-      btn.textContent = '🤍';
+      btn.innerHTML = icon('heart');
       btn.classList.remove('liked');
       showToast('Removed from favourites');
     } else {
@@ -285,7 +286,7 @@ async function toggleLike(item, btn) {
         body: JSON.stringify({ videoId: item.id }),
       });
       favouriteIds.add(item.id);
-      btn.textContent = '❤️';
+      btn.innerHTML = icon('heartFilled');
       btn.classList.add('liked');
       showToast('Added to favourites 🔖');
       postShortsEvent(item, 'liked');

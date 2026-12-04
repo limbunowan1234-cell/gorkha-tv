@@ -29,8 +29,9 @@ import { loadYouTubeApi } from './youtubeApi.js';
 import { ytThumb, escapeHtml, watchUrl } from './api.js';
 import { syncQueuePosition, upcomingQueueItems, previousQueueItem } from './queue.js';
 import { navigate } from './router.js';
+import { icon } from './icons.js';
 
-const BEATS_COLOR = '#F04455';
+const BEATS_COLOR = '#FF6FAE';
 const PROGRESS_POLL_MS = 500;
 
 let ytPlayer = null;
@@ -88,7 +89,7 @@ export function initPlayerBar() {
       <div class="player-bar-title" id="player-bar-title"></div>
       <div class="player-bar-artist" id="player-bar-artist"></div>
     </div>
-    <button class="player-bar-playpause" id="player-bar-playpause" aria-label="Play/Pause">▶</button>
+    <button class="player-bar-playpause" id="player-bar-playpause" aria-label="Play/Pause">${icon('play')}</button>
     <div class="player-bar-progress"><div class="player-bar-progress-fill" id="player-bar-progress-fill"></div></div>
     <div class="player-bar-yt" id="player-bar-yt"></div>
   `;
@@ -289,14 +290,14 @@ function onPlayerStateChange(e) {
   if (!YT) return;
   const btn = document.getElementById('player-bar-playpause');
   if (e.data === YT.PlayerState.PLAYING) {
-    if (btn) btn.textContent = '⏸';
+    if (btn) btn.innerHTML = icon('pause');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
     clearInterval(progressPollTimer);
     progressPollTimer = setInterval(updateProgressBar, PROGRESS_POLL_MS);
     clearInterval(progressSyncTimer);
     progressSyncTimer = setInterval(syncProgressToServer, 20000);
   } else {
-    if (btn) btn.textContent = '▶';
+    if (btn) btn.innerHTML = icon('play');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     clearInterval(progressPollTimer);
     if (e.data === YT.PlayerState.PAUSED) {
