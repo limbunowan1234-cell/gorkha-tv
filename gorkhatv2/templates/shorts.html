@@ -25,7 +25,7 @@
     body { overflow: hidden; } /* the feed itself scrolls, not the page */
 
     .shorts-feed {
-      height: calc(100vh - 64px);
+      height: calc(100vh - var(--shorts-top, 64px));
       overflow-y: scroll;
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
@@ -41,12 +41,12 @@
       overscroll-behavior-y: contain;
     }
     @supports (height: 100dvh) {
-      .shorts-feed { height: calc(100dvh - 64px); }
+      .shorts-feed { height: calc(100dvh - var(--shorts-top, 64px)); }
     }
 
     .shorts-slide {
       position: relative;
-      height: calc(100vh - 64px);
+      height: calc(100vh - var(--shorts-top, 64px));
       scroll-snap-align: start;
       scroll-snap-stop: always;
       display: flex;
@@ -56,7 +56,7 @@
       overflow: hidden;
     }
     @supports (height: 100dvh) {
-      .shorts-slide { height: calc(100dvh - 64px); }
+      .shorts-slide { height: calc(100dvh - var(--shorts-top, 64px)); }
     }
 
     .shorts-poster {
@@ -75,13 +75,13 @@
       position: relative;
       z-index: 1;
       background: #000;
-      width: min(100vw, calc((100vh - 64px) * 9 / 16));
-      height: min(calc(100vh - 64px), calc(100vw * 16 / 9));
+      width: min(100vw, calc((100vh - var(--shorts-top, 64px)) * 9 / 16));
+      height: min(calc(100vh - var(--shorts-top, 64px)), calc(100vw * 16 / 9));
     }
     @supports (height: 100dvh) {
       .shorts-player-frame {
-        width: min(100vw, calc((100dvh - 64px) * 9 / 16));
-        height: min(calc(100dvh - 64px), calc(100vw * 16 / 9));
+        width: min(100vw, calc((100dvh - var(--shorts-top, 64px)) * 9 / 16));
+        height: min(calc(100dvh - var(--shorts-top, 64px)), calc(100vw * 16 / 9));
       }
     }
     .shorts-player-frame iframe { width: 100%; height: 100%; border: none; display: block; }
@@ -148,7 +148,7 @@
       display: inline-block; max-width: 100%;
       background: rgba(16,18,22,0.72); border-radius: 18px; padding: 10px 16px 12px;
     }
-    .shorts-ukaali-mark { position: absolute; top: 18px; right: 18px; z-index: 6; width: 26px; height: 26px; opacity: 0.95; }
+    .shorts-ukaali-mark { position: absolute; top: 60px; right: 18px; z-index: 6; width: 26px; height: 26px; opacity: 0.95; }
     .shorts-creator {
       display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700;
       cursor: pointer; margin-bottom: 6px;
@@ -170,20 +170,20 @@
     .shorts-action-label { font-size: 10px; color: #fff; margin-top: 3px; text-align: center; }
 
     .shorts-loading, .shorts-empty {
-      height: calc(100vh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: calc(100vh - var(--shorts-top, 64px)); display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--muted); gap: 12px; text-align: center; padding: 0 24px;
     }
     @supports (height: 100dvh) {
-      .shorts-loading, .shorts-empty { height: calc(100dvh - 64px); }
+      .shorts-loading, .shorts-empty { height: calc(100dvh - var(--shorts-top, 64px)); }
     }
 
     .shorts-end {
-      height: calc(100vh - 64px); scroll-snap-align: start;
+      height: calc(100vh - var(--shorts-top, 64px)); scroll-snap-align: start;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--muted); gap: 10px; text-align: center; padding: 0 32px;
     }
     @supports (height: 100dvh) {
-      .shorts-end { height: calc(100dvh - 64px); }
+      .shorts-end { height: calc(100dvh - var(--shorts-top, 64px)); }
     }
 
     /* Comments are real YouTube data (read-only — see functions/api/videos/[id]/comments.js),
@@ -232,18 +232,18 @@
        last ~56px of each slide (and its Save/Share overlay) would sit
        underneath the nav bar. */
     @media (max-width: 700px) {
-      .shorts-feed, .shorts-slide, .shorts-loading, .shorts-empty, .shorts-end { height: calc(100vh - 64px - 56px); }
+      .shorts-feed, .shorts-slide, .shorts-loading, .shorts-empty, .shorts-end { height: calc(100vh - var(--shorts-top, 64px) - 56px); }
       .shorts-player-frame {
-        width: min(100vw, calc((100vh - 64px - 56px) * 9 / 16));
-        height: min(calc(100vh - 64px - 56px), calc(100vw * 16 / 9));
+        width: min(100vw, calc((100vh - var(--shorts-top, 64px) - 56px) * 9 / 16));
+        height: min(calc(100vh - var(--shorts-top, 64px) - 56px), calc(100vw * 16 / 9));
       }
     }
     @supports (height: 100dvh) {
       @media (max-width: 700px) {
-        .shorts-feed, .shorts-slide, .shorts-loading, .shorts-empty, .shorts-end { height: calc(100dvh - 64px - 56px); }
+        .shorts-feed, .shorts-slide, .shorts-loading, .shorts-empty, .shorts-end { height: calc(100dvh - var(--shorts-top, 64px) - 56px); }
         .shorts-player-frame {
-          width: min(100vw, calc((100dvh - 64px - 56px) * 9 / 16));
-          height: min(calc(100dvh - 64px - 56px), calc(100vw * 16 / 9));
+          width: min(100vw, calc((100dvh - var(--shorts-top, 64px) - 56px) * 9 / 16));
+          height: min(calc(100dvh - var(--shorts-top, 64px) - 56px), calc(100vw * 16 / 9));
         }
       }
     }
@@ -259,7 +259,7 @@
     <li><a href="/genre/chimal" class="nav-div" data-div="chimal">CHIMAL</a></li>
     <li><a href="/genre/news" class="nav-div" data-div="khabar">KHABAR</a></li>
     <li><a href="/genre/music" class="nav-div" data-div="swara">SWARA</a></li>
-    <li><a href="/pages/feed" class="nav-div" data-div="ukaali" aria-current="true">UKAALI</a></li>
+    <li><a href="/shorts" class="nav-div" data-div="ukaali" aria-current="true">UKAALI</a></li>
     <li><a href="/pages/browse" class="nav-plain">Browse</a></li>
   </ul>
   <form class="site-search" action="/pages/search" method="get" role="search">

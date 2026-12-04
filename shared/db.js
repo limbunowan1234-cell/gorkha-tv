@@ -598,6 +598,19 @@ export async function getShortsAffinity(db, sessionKey) {
   return empty;
 }
 
+// Every category/channel score this viewer built up on regular videos
+// (watching past 30%, saving to My List) — read alongside shorts_affinity so
+// the Shorts feed also reflects what they watch outside it.
+export async function getVideoAffinity(db, sessionKey) {
+  const maps = { category: new Map(), channel: new Map() };
+  if (!sessionKey) return maps;
+  const { results } = await db.prepare(`SELECT dimension, value, score FROM video_affinity WHERE session_key = ?`).bind(sessionKey).all();
+  for (const row of results) {
+    if (row.dimension === 'category' || row.dimension === 'channel') maps[row.dimension].set(row.value, row.score);
+  }
+  return maps;
+}
+
 // ── Watch progress + regular-video affinity (homepage "Continue Watching" / "Because You Liked") ──
 
 export async function upsertWatchProgress(db, sessionKey, youtubeVideoId, progressSeconds, durationSeconds) {

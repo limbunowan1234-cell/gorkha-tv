@@ -32,7 +32,6 @@ export async function onRequestGet(context) {
     // should only list pages meant to be indexed.
     { loc: `${origin}/pages/browse`, changefreq: 'daily', priority: '0.8' },
     { loc: `${origin}/shorts`, changefreq: 'hourly', priority: '0.9' },
-    { loc: `${origin}/pages/feed`, changefreq: 'hourly', priority: '0.8' },
     { loc: `${origin}/pages/chart.html`, changefreq: 'daily', priority: '0.7' },
     { loc: `${origin}/pages/submit-channel`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${origin}/pages/about`, changefreq: 'monthly', priority: '0.3' },

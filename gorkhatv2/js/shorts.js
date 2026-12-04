@@ -13,7 +13,6 @@ let currentIndex = -1;
 let isMuted = true;      // starts muted (autoplay policy); once the viewer unmutes once, stays unmuted for the session
 let nextCursor = null;
 let loadingMore = false;
-let exhausted = false;
 let category = ''; // '' = everything; otherwise a category slug such as 'magic'
 
 // Category chips above the feed (same set as the UKAALI app, Magic included).
@@ -70,6 +69,7 @@ async function init() {
 function renderChips() {
   const bar = document.getElementById('shorts-chips');
   if (!bar) return;
+  placeChipsBelowHeader(bar);
   bar.innerHTML = CHIPS.map((c) => `<button class="shorts-chip${c.value === category ? ' on' : ''}" data-cat="${c.value}">${c.label}</button>`).join('');
   bar.onclick = (e) => {
     const btn = e.target.closest('.shorts-chip');
@@ -95,7 +95,6 @@ async function loadCategory(cat) {
   slideEls.length = 0;
   currentIndex = -1;
   nextCursor = null;
-  exhausted = false;
   loadingMore = false;
   feedEl.innerHTML = '<div class="shorts-loading">Loading…</div>';
   try {
@@ -112,6 +111,27 @@ async function loadCategory(cat) {
   } catch {
     renderEmpty();
   }
+}
+
+// The chips float over the feed just under the header, and each reel fills
+// the screen below it. The header is one row on desktop but two on phones
+// (logo row + division chips), so both follow its real height instead of a
+// fixed 64px, which hid the chips and pushed each reel's bottom (and its
+// YouTube button) under the phone tab bar.
+let chipsPlaced = false;
+function placeChipsBelowHeader(bar) {
+  const nav = document.querySelector('nav.site-nav');
+  if (!nav || chipsPlaced) return;
+  chipsPlaced = true;
+  const place = () => {
+    const bottom = Math.round(nav.getBoundingClientRect().bottom);
+    bar.style.top = `${bottom + 8}px`;
+    // The reel height subtracts the header's real height (templates/shorts.html).
+    document.documentElement.style.setProperty('--shorts-top', `${bottom}px`);
+  };
+  place();
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(nav);
+  window.addEventListener('resize', place);
 }
 
 function getShortIdFromPath() {
@@ -440,38 +460,37 @@ function setActive(index) {
 
   destroyFarPlayers(index);
 
-  if (index >= items.length - 3 && !loadingMore && !exhausted) fetchMore();
+  if (index >= items.length - 3 && !loadingMore) fetchMore();
 }
 
+// Endless swipe: when the newest-to-oldest cursor runs out, the feed starts
+// over from the top (re-ranked for this viewer by /api/shorts) instead of
+// ending. Reels seen in the last RECENT_WINDOW slides are skipped so a loop
+// doesn't replay what was just watched — unless the catalogue (or the chosen
+// chip) is too small to avoid it, in which case repeats are fine.
+const RECENT_WINDOW = 40;
+
 async function fetchMore() {
-  if (loadingMore || exhausted || !nextCursor) {
-    if (!nextCursor && !loadingMore) exhausted = true;
-    return;
-  }
+  if (loadingMore) return;
   loadingMore = true;
+  const catParam = category ? `&category=${encodeURIComponent(category)}` : '';
   try {
-    const { shorts, nextCursor: nc } = await apiFetch(`/shorts?cursor=${encodeURIComponent(nextCursor)}&limit=10${category ? `&category=${encodeURIComponent(category)}` : ''}`);
-    if (!shorts.length) {
-      exhausted = true;
-      appendEndMarker();
-    } else {
-      appendItems(shorts);
-      nextCursor = nc;
-      if (!nc) exhausted = true;
-    }
+    let page = await apiFetch(`/shorts?limit=10${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ''}${catParam}`);
+    if (!page.shorts.length && nextCursor) page = await apiFetch(`/shorts?limit=10${catParam}`); // reached the end: loop
+    nextCursor = page.nextCursor; // null → the next fetch starts over from the top
+    if (!page.shorts.length) return;
+
+    const recent = new Set(items.slice(-RECENT_WINDOW).map((v) => v.youtube_video_id));
+    const fresh = page.shorts.filter((v) => !recent.has(v.youtube_video_id));
+    let batch = fresh.length ? fresh : page.shorts;
+    const lastId = items[items.length - 1]?.youtube_video_id;
+    if (batch.length > 1 && batch[0].youtube_video_id === lastId) batch = [...batch.slice(1), batch[0]];
+    appendItems(batch);
   } catch {
-    /* transient — the viewer just won't get more until the next scroll-triggered retry */
+    /* transient — retried on the next swipe */
   } finally {
     loadingMore = false;
   }
-}
-
-function appendEndMarker() {
-  if (feedEl.querySelector('.shorts-end')) return;
-  const el = document.createElement('div');
-  el.className = 'shorts-end';
-  el.innerHTML = `<div style="font-size:28px;">🏔️</div><div>You're all caught up</div><a href="/pages/browse" style="color:var(--red);font-weight:600;">Browse more videos →</a>`;
-  feedEl.appendChild(el);
 }
 
 function setupObserver() {

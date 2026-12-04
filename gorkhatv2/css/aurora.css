@@ -500,3 +500,26 @@ html:root body .feature-dots button.active::before { background: var(--red); }
 @media (min-width: 561px) and (max-width: 900px) {
   html:root body .hero-actions .btn-play { flex: 0 0 auto; }
 }
+
+/* ── DIVISION TITLE IN THE HEADER (js/brandNav.js) ────────────────────────
+   On CHIMAL / KHABAR / SWARA / UKAALI pages and their videos, the division
+   name leads the header and Gorkha TV steps back to its round logo mark. */
+html:root.in-division body .site-nav .site-logo-word { display: none; }
+html:root.in-division body .site-nav .site-logo { gap: 0; flex: 0 0 auto; }
+html:root.in-division body .site-nav .site-logo-mark { width: 30px; height: 30px; opacity: 0.9; }
+html:root body .site-nav .nav-division-title {
+  display: inline-flex; align-items: center; min-height: 44px; flex: 0 0 auto;
+  margin-left: 2px; padding-left: 14px; border-left: 1px solid var(--aur-line);
+  font: 800 30px/1 var(--font-display); letter-spacing: -0.02em;
+  color: var(--red, var(--aur-violet)); text-decoration: none;
+}
+html:root body .site-nav .nav-division-title[hidden] { display: none; }
+html:root body .site-nav .nav-division-title:hover { color: color-mix(in srgb, var(--red, var(--aur-violet)) 82%, #fff); }
+@media (max-width: 900px) {
+  html:root body .site-nav .nav-division-title { font-size: 24px; padding-left: 12px; min-height: 40px; }
+  html:root.in-division body .site-nav .site-logo-mark { width: 28px; height: 28px; }
+}
+
+/* UKAALI reel chips in the division's green. */
+html:root body .shorts-chip { border-color: color-mix(in srgb, var(--red, var(--aur-violet)) 45%, transparent); color: var(--red, var(--aur-violet)); background: rgba(7, 11, 20, 0.7); }
+html:root body .shorts-chip.on { background: var(--red, var(--aur-violet)); border-color: var(--red, var(--aur-violet)); color: var(--aur-bg); }
