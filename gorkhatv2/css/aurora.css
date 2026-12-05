@@ -523,3 +523,16 @@ html:root body .site-nav .nav-division-title:hover { color: color-mix(in srgb, v
 /* UKAALI reel chips in the division's green. */
 html:root body .shorts-chip { border-color: color-mix(in srgb, var(--red, var(--aur-violet)) 45%, transparent); color: var(--red, var(--aur-violet)); background: rgba(7, 11, 20, 0.7); }
 html:root body .shorts-chip.on { background: var(--red, var(--aur-violet)); border-color: var(--red, var(--aur-violet)); color: var(--aur-bg); }
+
+/* ── NO LAYOUT JUMPS WHILE LOADING ──────────────────────────────────────── */
+/* Division pages: hold the featured box's 280px until it fills in (js/genre.js). */
+html:root body .genre-feature:empty:not(.is-loaded)::before {
+  content: ""; display: block; height: 280px; border-radius: var(--aur-radius, 20px);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.04) 70%);
+  background-size: 200% 100%; animation: aur-shimmer 1.4s linear infinite;
+}
+@keyframes aur-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { html:root body .genre-feature:empty:not(.is-loaded)::before { animation: none; } }
+/* Every page: Google's sign-in button loads late and briefly renders taller,
+   which made the whole header grow and shrink. Give it a fixed slot. */
+html:root body #gsi-button-container { height: 44px; display: flex; align-items: center; overflow: hidden; }

@@ -22,9 +22,12 @@ function init() {
   applyTheme(genre);
   renderSubnav(genre);
 
-  if (genre.kind === 'top10_top100') loadTop10Top100(genre);
-  else if (genre.kind === 'multi_trending_latest') loadMultiTrendingLatest(genre);
-  else loadTrendingLatest(genre);
+  const load =
+    genre.kind === 'top10_top100' ? loadTop10Top100 : genre.kind === 'multi_trending_latest' ? loadMultiTrendingLatest : loadTrendingLatest;
+  // The featured box keeps its space reserved (css/aurora.css) until the
+  // data arrives, so the rows below don't jump down when it fills in. Once
+  // loading is done, an empty box (nothing to feature) gives the space back.
+  Promise.resolve(load(genre)).finally(() => document.getElementById('genre-feature')?.classList.add('is-loaded'));
 }
 
 // Every accent on the page reads off --red (see genre.html's own comment) —
