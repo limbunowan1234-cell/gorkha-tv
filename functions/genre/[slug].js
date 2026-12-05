@@ -5,6 +5,7 @@
 // to the /shorts swipe view, not a page of its own — see
 // gorkhatv2/js/genres.js.
 import { stripDefaultSeoTags, breadcrumbJsonLd, breadcrumbHTML } from '../../shared/http.js';
+import { genreFeature } from '../../shared/genre-feature.js';
 
 const GENRE_CONFIG = {
   chimal: { categories: ['movies', 'shortfilms', 'comedy', 'entertainment', 'vlogs', 'magic'], label: 'CHIMAL', color: '#F5B041', kind: 'multi_trending_latest', tagline: 'The home of Gorkha entertainment.',
@@ -60,8 +61,23 @@ export async function onRequest(context) {
   <script type="application/ld+json">${breadcrumbJsonLd([{ name: 'Home', url: url.origin }, { name: genre.label, url: pageUrl }])}</script>
   `;
 
+  // First frame of the featured box, written into the HTML so its picture
+  // and title paint right away (shared/genre-feature.js). Never holds the
+  // page up for long and never breaks it: on a slow or failed lookup the
+  // page is served as before and js/genre.js fills the box.
+  let featureHead = '';
+  try {
+    const feature = await Promise.race([genreFeature(context, slug, genre), new Promise((resolve) => setTimeout(() => resolve(null), 1500))]);
+    if (feature) {
+      html = html.replace('<div class="genre-feature" id="genre-feature"></div>', `<div class="genre-feature" id="genre-feature">${feature.html}</div>`);
+      featureHead = `<link rel="preload" as="image" fetchpriority="high" href="${escapeHtml(feature.image)}">`;
+    }
+  } catch {
+    /* serve without it */
+  }
+
   html = stripDefaultSeoTags(html);
-  html = html.replace(/<head>/i, `<head>${injected}`);
+  html = html.replace(/<head>/i, `<head>${injected}${featureHead}`);
   html = html.replace('<!-- BREADCRUMB-PLACEHOLDER -->', breadcrumbHTML([{ name: 'Home', url: url.origin }, { name: genre.label, url: pageUrl }]));
 
   return new Response(html, {
