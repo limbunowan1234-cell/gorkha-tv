@@ -104,6 +104,14 @@ async function transitionTo(url, { push }) {
   runTeardown();
 
   document.title = doc.title;
+  // <body> itself is never swapped, so carry over the per-page markers the
+  // stylesheets key on. Without this, a division page reached from the
+  // homepage kept data-editorial-page="home" and showed the tall
+  // homepage-styled banner instead of its compact one.
+  const nextPage = doc.body.dataset.editorialPage;
+  if (nextPage) document.body.dataset.editorialPage = nextPage;
+  else delete document.body.dataset.editorialPage;
+  document.body.classList.toggle('mobile-nav-overlay', doc.body.classList.contains('mobile-nav-overlay'));
   const styleEl = document.getElementById('page-style');
   if (styleEl && newStyle) styleEl.textContent = newStyle.textContent;
   document.getElementById('page-content').innerHTML = newContent.innerHTML;

@@ -536,3 +536,37 @@ html:root body .genre-feature:empty:not(.is-loaded)::before {
 /* Every page: Google's sign-in button loads late and briefly renders taller,
    which made the whole header grow and shrink. Give it a fixed slot. */
 html:root body #gsi-button-container { height: 44px; display: flex; align-items: center; overflow: hidden; }
+
+/* Division banner: one slim line. The division name already leads the
+   header, so the banner just labels the page and links to all videos. */
+html:root body[data-editorial-page="genre"] .genre-hero {
+  padding: 6px clamp(16px, 5vw, 72px); background: none; border-bottom: 1px solid var(--aur-line);
+}
+html:root body[data-editorial-page="genre"] .genre-hero-label { font-size: 20px; letter-spacing: -0.01em; }
+html:root body[data-editorial-page="genre"] .genre-browse-link {
+  min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: var(--aur-glass); color: var(--aur-text); border: 1px solid var(--aur-line);
+}
+html:root body[data-editorial-page="genre"] .genre-browse-link:hover { background: var(--aur-glass-strong); }
+html:root body[data-editorial-page="genre"] .genre-browse-link span { color: var(--red, var(--aur-text)); font-size: 15px; }
+
+/* Desktop header (901px and up): the section links never get cut off. The
+   search box gives up width first; on smaller laptops it becomes the search
+   icon (same search page), and on division pages, where the division title
+   takes extra room, "Browse" steps out below 1440px (the banner's "Explore
+   all videos" goes to the same place). */
+@media (min-width: 901px) {
+  html:root body .site-nav .nav-links { flex-shrink: 0; overflow: visible; }
+  html:root body .site-nav .site-search { flex: 0 1 280px; min-width: 170px; width: auto; }
+}
+@media (min-width: 901px) and (max-width: 1439px) {
+  html:root.in-division body .site-nav .nav-links a.nav-plain { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  html:root body .site-nav .site-search { display: none; }
+  html:root body .site-nav .site-search-icon { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; flex-shrink: 0; }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  html:root body .site-nav .nav-creator-link,
+  html:root body .site-nav .nav-links a.nav-plain { display: none; }
+}
