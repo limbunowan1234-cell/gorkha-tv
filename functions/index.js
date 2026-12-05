@@ -15,9 +15,13 @@
 // same precedence Cloudflare already gives functions/shorts.js over that
 // catch-all, per its own comment.
 
-const VIDEO_COLUMNS = 'youtube_video_id, thumbnail_url';
+const VIDEO_COLUMNS = 'youtube_video_id, thumbnail_url, title, description, category, channel_name, location, published_at';
 const NOT_SHORT = "(content_type IS NULL OR content_type != 'short')";
 const PREMIUM = "(duration_seconds IS NULL OR duration_seconds >= 30) AND (LENGTH(title) - LENGTH(REPLACE(title, '#', ''))) <= 5";
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
 
 export async function onRequestGet(context) {
   const { env } = context;
@@ -53,6 +57,23 @@ export async function onRequestGet(context) {
       // an error.
       const preload = `<link rel="preload" as="image" fetchpriority="high" href="https://img.youtube.com/vi/${hero.youtube_video_id}/maxresdefault.jpg">`;
       html = html.replace('<!-- HERO-PRELOAD-PLACEHOLDER -->', preload);
+
+      // Paint the first hero's picture and title straight from the HTML,
+      // instead of only after js/home.js has fetched /api/home (~340 KB,
+      // seconds on a slow phone connection). That made the hero image the
+      // late "largest paint", and the title's arrival pushed the buttons
+      // down. js/home.js then takes over exactly as before.
+      const bgUrl = `https://img.youtube.com/vi/${encodeURIComponent(hero.youtube_video_id)}/maxresdefault.jpg`;
+      html = html.replace('<div class="hero-bg" id="hero-bg"></div>', `<div class="hero-bg" id="hero-bg" style="background-image:url('${bgUrl}')"></div>`);
+      // Same text and markup js/home.js's renderHero() writes for this item.
+      if (hero.title) html = html.replace('<h1 class="hero-title" id="hero-title"></h1>', `<h1 class="hero-title" id="hero-title">${escapeHtml(hero.title)}</h1>`);
+      if (hero.category) html = html.replace('<span class="hero-tag" id="hero-tag">Featured</span>', `<span class="hero-tag" id="hero-tag">${escapeHtml(hero.category)}</span>`);
+      if (hero.description) html = html.replace('<p class="hero-desc" id="hero-desc"></p>', `<p class="hero-desc" id="hero-desc">${escapeHtml(hero.description)}</p>`);
+      const meta = [];
+      if (hero.published_at) meta.push(`<span>${new Date(hero.published_at).getFullYear()}</span>`);
+      if (hero.channel_name) meta.push(`<div class="dot"></div><span>${escapeHtml(hero.channel_name)}</span>`);
+      if (hero.location) meta.push(`<div class="dot"></div><span class="lang-badge">${escapeHtml(hero.location)}</span>`);
+      if (meta.length) html = html.replace('<div class="hero-meta" id="hero-meta"></div>', `<div class="hero-meta" id="hero-meta">${meta.join('')}</div>`);
     }
   } catch (err) {
     // D1 hiccup: serve the page without the preload hint rather than fail
