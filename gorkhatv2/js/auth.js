@@ -35,8 +35,28 @@ export async function initAuthNav() {
   renderSignInButton();
 }
 
+// Counted only once a person actually interacts with the page (tap, click,
+// key, scroll, wheel). Crawlers such as Googlebot run this script but never
+// interact, and automated browsers announce themselves via
+// navigator.webdriver, so neither inflates the visitor numbers.
+// functions/api/track/ping.js also drops known bot user agents.
+const HUMAN_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
+let pingedUrl = null;
 function pingActivity() {
-  fetch('/api/track/ping', { method: 'POST', credentials: 'include' }).catch(() => {});
+  if (navigator.webdriver) return;
+  // initAuthNav can run more than once for the same page (several modules
+  // call it), which used to send two pings per page view. One per URL;
+  // in-app navigation (js/router.js) changes the URL, so it still counts.
+  if (pingedUrl === location.href) return;
+  pingedUrl = location.href;
+  let sent = false;
+  const send = (e) => {
+    if (sent || (e && e.isTrusted === false)) return;
+    sent = true;
+    HUMAN_EVENTS.forEach((t) => window.removeEventListener(t, send, true));
+    fetch('/api/track/ping', { method: 'POST', credentials: 'include' }).catch(() => {});
+  };
+  HUMAN_EVENTS.forEach((t) => window.addEventListener(t, send, { capture: true, passive: true }));
 }
 
 async function renderSignInButton() {

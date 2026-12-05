@@ -37,16 +37,25 @@ function statCardHTML({ icon, n, l, delta = '' }) {
 }
 
 async function loadAnalytics() {
+  const realGrid = document.getElementById('real-grid');
+  const accountsGrid = document.getElementById('accounts-grid');
   const grid = document.getElementById('stat-grid');
   const engagementGrid = document.getElementById('engagement-grid');
   try {
     const d = await adminFetch('/analytics');
+    const r = d.real;
 
-    grid.innerHTML = [
-      statCardHTML({ icon: '👥', n: fmtNumber(d.dau), l: 'Active sessions today (DAU)', delta: deltaHTML(d.dau, d.dauYesterday) }),
-      statCardHTML({ icon: '📅', n: fmtNumber(d.mau), l: 'Monthly active sessions (30d)' }),
-      statCardHTML({ icon: '✨', n: fmtNumber(d.newToday), l: 'New viewers today' }),
-      statCardHTML({ icon: '🔁', n: fmtNumber(d.returningToday), l: 'Returning viewers today' }),
+    realGrid.innerHTML = [
+      statCardHTML({ icon: '🧑', n: fmtNumber(r.today), l: 'Real visitors today', delta: deltaHTML(r.today, r.yesterday) }),
+      statCardHTML({ icon: '📅', n: fmtNumber(r.last7d), l: 'Real visitors (7 days)' }),
+      statCardHTML({ icon: '🗓️', n: fmtNumber(r.last30d), l: 'Real visitors (30 days)' }),
+      statCardHTML({ icon: '🔁', n: `${fmtNumber(r.newToday)} / ${fmtNumber(r.returningToday)}`, l: 'New / returning today' }),
+    ].join('');
+
+    accountsGrid.innerHTML = [
+      statCardHTML({ icon: '👤', n: fmtNumber(d.accounts.total), l: 'Accounts (all time)' }),
+      statCardHTML({ icon: '✨', n: fmtNumber(d.accounts.last7d), l: 'New accounts (7 days)' }),
+      statCardHTML({ icon: '🆕', n: fmtNumber(d.accounts.today), l: 'New accounts today' }),
     ].join('');
 
     engagementGrid.innerHTML = [
@@ -58,19 +67,31 @@ async function loadAnalytics() {
       }),
       statCardHTML({ icon: '📈', n: fmtDuration(d.watchTimeSeconds.last7d), l: 'Watch time (7 days)' }),
       statCardHTML({ icon: '🗓️', n: fmtDuration(d.watchTimeSeconds.last30d), l: 'Watch time (30 days)' }),
+      statCardHTML({ icon: '▶️', n: `${fmtNumber(r.watchersToday)} / ${fmtNumber(r.watchers30d)}`, l: 'People who watched (today / 30 days)' }),
     ].join('');
 
+    grid.innerHTML = [
+      statCardHTML({ icon: '👥', n: fmtNumber(d.dau), l: 'All sessions today', delta: deltaHTML(d.dau, d.dauYesterday) }),
+      statCardHTML({ icon: '📅', n: fmtNumber(d.mau), l: 'All sessions (30 days)' }),
+      statCardHTML({ icon: '✨', n: fmtNumber(d.newToday), l: 'New sessions today' }),
+      statCardHTML({ icon: '🔁', n: fmtNumber(d.returningToday), l: 'Returning sessions today' }),
+    ].join('');
+
+    renderLineChart(
+      document.getElementById('real-chart'),
+      r.trend.map((row) => ({ date: row.activity_date, c: row.c }))
+    );
     // Bug fix: this used to drop `activity_date` entirely (only `c` was
     // passed through), so the chart had no way to label its axis or show
     // which day a point belonged to — every point looked identical besides
     // its height.
     renderLineChart(
       document.getElementById('dau-chart'),
-      d.dauTrend.map((r) => ({ date: r.activity_date, c: r.c }))
+      d.dauTrend.map((row) => ({ date: row.activity_date, c: row.c }))
     );
   } catch (err) {
-    grid.innerHTML = `<div class="admin-empty">Couldn't load analytics: ${escapeHtml(err.message)}</div>`;
-    if (engagementGrid) engagementGrid.innerHTML = '';
+    realGrid.innerHTML = `<div class="admin-empty">Couldn't load analytics: ${escapeHtml(err.message)}</div>`;
+    for (const el of [accountsGrid, grid, engagementGrid]) if (el) el.innerHTML = '';
   }
 }
 
