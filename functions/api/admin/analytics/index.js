@@ -38,6 +38,31 @@ export async function onRequestGet(context) {
     db.prepare(`SELECT COALESCE(SUM(seconds_watched),0) AS s FROM watch_time_daily WHERE watch_date >= ?`).bind(monthAgo).first(),
   ]);
 
+  // "Real visitors": a session that looked at 2+ pages that day, came back
+  // from an earlier day, or watched something. Crawlers keep no cookies, so
+  // every page they render is a brand-new one-page session that never
+  // returns, which this leaves out. It also cleans up the days recorded
+  // before js/auth.js and functions/api/track/ping.js started filtering
+  // bots out at the source.
+  const REAL = `(a.page_views >= 2
+      OR f.first_seen_date < a.activity_date
+      OR EXISTS (SELECT 1 FROM watch_time_daily w WHERE w.session_key = a.session_key AND w.watch_date = a.activity_date AND w.seconds_watched > 0))`;
+  const realFrom = `FROM session_activity_daily a LEFT JOIN session_first_seen f ON f.session_key = a.session_key`;
+
+  const [realToday, realYesterday, real7d, real30d, realTrend, newRealToday, watchersToday, watchers30d, accounts, accounts7d, accountsToday] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS c ${realFrom} WHERE a.activity_date = ? AND ${REAL}`).bind(today).first(),
+    db.prepare(`SELECT COUNT(*) AS c ${realFrom} WHERE a.activity_date = ? AND ${REAL}`).bind(yesterday).first(),
+    db.prepare(`SELECT COUNT(DISTINCT a.session_key) AS c ${realFrom} WHERE a.activity_date >= ? AND ${REAL}`).bind(weekAgo).first(),
+    db.prepare(`SELECT COUNT(DISTINCT a.session_key) AS c ${realFrom} WHERE a.activity_date >= ? AND ${REAL}`).bind(monthAgo).first(),
+    db.prepare(`SELECT a.activity_date, COUNT(*) AS c ${realFrom} WHERE a.activity_date >= ? AND ${REAL} GROUP BY a.activity_date ORDER BY a.activity_date`).bind(monthAgo).all(),
+    db.prepare(`SELECT COUNT(*) AS c ${realFrom} WHERE a.activity_date = ? AND f.first_seen_date = ? AND ${REAL}`).bind(today, today).first(),
+    db.prepare(`SELECT COUNT(DISTINCT session_key) AS c FROM watch_time_daily WHERE watch_date = ? AND seconds_watched > 0`).bind(today).first(),
+    db.prepare(`SELECT COUNT(DISTINCT session_key) AS c FROM watch_time_daily WHERE watch_date >= ? AND seconds_watched > 0`).bind(monthAgo).first(),
+    db.prepare(`SELECT COUNT(*) AS c FROM users`).first(),
+    db.prepare(`SELECT COUNT(*) AS c FROM users WHERE created_at >= ?`).bind(weekAgo).first(),
+    db.prepare(`SELECT COUNT(*) AS c FROM users WHERE created_at >= ?`).bind(today).first(),
+  ]);
+
   const dau = dauRow.c;
   const newToday = newTodayRow.c;
 
@@ -51,6 +76,18 @@ export async function onRequestGet(context) {
       returningToday: Math.max(0, dau - newToday),
       watchTimeSeconds: { today: watchToday.s, yesterday: watchYesterday.s, last7d: watch7d.s, last30d: watch30d.s },
       dauTrend: trend.results,
+      real: {
+        today: realToday.c,
+        yesterday: realYesterday.c,
+        last7d: real7d.c,
+        last30d: real30d.c,
+        newToday: newRealToday.c,
+        returningToday: Math.max(0, realToday.c - newRealToday.c),
+        watchersToday: watchersToday.c,
+        watchers30d: watchers30d.c,
+        trend: realTrend.results,
+      },
+      accounts: { total: accounts.c, last7d: accounts7d.c, today: accountsToday.c },
     },
     { headers: { 'Cache-Control': 'private, no-store' } }
   );

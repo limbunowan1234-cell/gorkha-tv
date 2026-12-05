@@ -50,10 +50,16 @@
 
   <div class="admin-container">
     <h1 class="admin-page-title">Analytics</h1>
-    <p class="text-muted" style="margin-bottom:24px;">Overview of viewer activity across GorkhaTV. Numbers reflect on-site sessions, not YouTube's own stats.</p>
+    <p class="text-muted" style="margin-bottom:24px;">Overview of viewer activity across GorkhaTV. Numbers reflect on-site visits, not YouTube's own stats.</p>
 
-    <div class="stat-section-title">Audience</div>
-    <div class="stat-grid" id="stat-grid">
+    <div class="stat-section-title">Real visitors</div>
+    <p class="text-muted" style="margin:-4px 0 12px;font-size:13px;">People who opened 2+ pages, came back on another day, or watched a video. Search-engine crawlers and other bots are left out.</p>
+    <div class="stat-grid" id="real-grid">
+      <div class="admin-loading">Loading stats…</div>
+    </div>
+
+    <div class="stat-section-title">Accounts</div>
+    <div class="stat-grid" id="accounts-grid">
       <div class="admin-loading">Loading stats…</div>
     </div>
 
@@ -64,7 +70,21 @@
 
     <div class="chart-card">
       <div class="chart-card-header">
-        <h2>Active sessions</h2>
+        <h2>Real visitors</h2>
+        <span class="text-muted chart-card-sub">Daily, last 30 days, bots left out</span>
+      </div>
+      <div id="real-chart"><div class="admin-loading">Loading chart…</div></div>
+    </div>
+
+    <div class="stat-section-title">All sessions (including bots)</div>
+    <p class="text-muted" style="margin:-4px 0 12px;font-size:13px;">Every recorded session. Before 5 Dec 2026 this includes search-engine crawlers, which is why it is so much higher; from then on, bots are filtered out when visits are recorded.</p>
+    <div class="stat-grid" id="stat-grid">
+      <div class="admin-loading">Loading stats…</div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h2>All sessions</h2>
         <span class="text-muted chart-card-sub">Daily unique sessions, last 30 days</span>
       </div>
       <div id="dau-chart"><div class="admin-loading">Loading chart…</div></div>
